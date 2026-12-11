@@ -1,23 +1,22 @@
 const resources = [
-  { type: "Documentation", title: "Brand Guidelines", description: "Logos, typography, and approved visual standards.", access: "employee", image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=82" },
+  { type: "Documentation", title: "Assurance Report", description: "Property Central 2026 1H ISAE 3402 Type 2 report.", access: "employee", image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=82", file: "assets/Enterprise Docs/MRI (MDA) - Property Central - 2026 1H ISAE 3402 Type 2 - Report.pdf", fileLabel: "View report" },
+  { type: "Documentation", title: "Support Article - Tenant Bulk Communication", description: "Guidance for sending bulk communications to tenants.", access: "employee", image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=82", file: "assets/Enterprise Docs/Support Article - Tenant Bulk Communication.pdf", fileLabel: "View support article (PDF)" },
   { type: "Artwork", title: "Campaign Artwork Pack", description: "Current artwork assets for internal campaigns.", access: "employee", image: "https://images.unsplash.com/photo-1573164574511-73c773193279?auto=format&fit=crop&w=900&q=82" },
   { type: "Campaign", title: "Campaign Resource Library", description: "Plans, toolkits, and campaign materials.", access: "employee", image: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=82" },
   { type: "Publication", title: "Corporate Publications", description: "Reports, brochures, and official publications.", access: "all", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=82" },
-  { type: "Video", title: "Organisation Videos", description: "Latest talks and recorded corporate videos.", access: "all", image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=82" },
-  { type: "Communication", title: "Media and Press Resources", description: "Approved media information and public links.", access: "all", image: "https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=900&q=82" }
+  { type: "Video", title: "How to Make a Service Request", description: "Learn how to submit a service request in MRI.", access: "all", video: "assets/videos/MRI-how to make a sevice request.mp4" },
+  { type: "Video", title: "Add MRI to an iPhone", description: "Set up MRI on an iPhone.", access: "all", video: "assets/videos/How to add on phone(iPhone) - MRI.mp4" },
+  { type: "Video", title: "Add MRI to an Android Phone", description: "Set up MRI on an Android phone.", access: "all", video: "assets/videos/How to add on phone(android) - MRI.mp4" },
+  { type: "Video", title: "How a Vendor Can Raise a Quotation", description: "A guide for vendors raising quotations in MRI.", access: "all", video: "assets/videos/How a vendor can raise a quotation - MRI.mp4" },
+  { type: "Communication", title: "Media and Press Resources", description: "Approved media information and public links.", access: "all", image: "https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=900&q=82" },
+  { type: "Communication", title: "MRI SPOC Portal Access", description: "Use the QR code for quick access to the MRI SPOC portal.", access: "all", image: "https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=900&q=82", file: "assets/MRI QR CODE LOGIN.pdf", fileLabel: "View QR guide" },
+  { type: "Documentation", title: "Brand Guidelines", description: "Logos, typography, and approved visual standards.", access: "employee", image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=82" }
 ];
 
 const app = document.querySelector("#app");
 
 function brandLogo() {
-  return `
-    <svg class="brand-logo" viewBox="0 0 190 104" role="img" aria-label="MRI Real Estate Software">
-      <text x="0" y="75" class="brand-letter brand-m">m</text>
-      <text x="82" y="75" class="brand-letter brand-r">r</text>
-      <rect x="130" y="34" width="16" height="41" rx="2" class="brand-m" />
-      <circle cx="138" cy="18" r="8" class="brand-r" />
-      <text x="1" y="98" class="brand-tagline">REAL ESTATE SOFTWARE</text>
-    </svg>`;
+  return `<a class="brand-home" href="index.html"><img class="brand-logo" src="assets/MRI_Software_Logo.jpg" alt="MRI Real Estate Software" /></a>`;
 }
 
 function themeToggle() {
@@ -50,10 +49,22 @@ function wireThemeToggle() {
 
 function resourceThumbnail(resource) {
   const type = resource.type;
-  return `<div class="resource-thumb thumb-${type.toLowerCase()}" aria-hidden="true">
-    <img class="resource-photo" src="${resource.image}" alt="" loading="lazy" decoding="async" />
-    <span class="thumb-label">${type}</span>
+  const isVideo = Boolean(resource.video);
+  const media = isVideo
+    ? `<video class="resource-video" controls preload="metadata" playsinline aria-label="${resource.title}">
+        <source src="${encodeURI(resource.video)}" type="video/mp4" />
+        Your browser does not support HTML video.
+      </video>`
+    : resource.image
+      ? `<img class="resource-photo" src="${resource.image}" alt="" loading="lazy" decoding="async" />`
+      : `<span class="resource-file-preview">PDF</span>`;
+  const thumbnail = `<div class="resource-thumb thumb-${type.toLowerCase()}${isVideo ? " video-thumb" : ""}"${isVideo ? "" : ' aria-hidden="true"'}>
+    ${media}
+    ${isVideo ? "" : `<span class="thumb-label">${type}</span>`}
   </div>`;
+  return resource.file
+    ? `<a class="resource-thumb-link" href="${encodeURI(resource.file)}" target="_blank" rel="noopener" aria-label="Open ${resource.title}">${thumbnail}</a>`
+    : thumbnail;
 }
 
 function renderLogin() {
@@ -66,22 +77,13 @@ function renderLogin() {
         ${themeToggle()}
       </header>
       <div class="menu-content">
-        <h1>Resource <span>Hub</span></h1>
-        <p class="intro">Your gateway to MRI resources, ideas and inspiration.</p>
+        <h1 class="enterprise-title"><span>Enterprise Connect</span> <span class="title-mark">FM</span></h1>
+        <p class="intro">The home of Enterprise Facility Management resources, documentation, training videos, and best practices.</p>
         <div class="menu-divider"><span>CHOOSE YOUR ACCESS</span></div>
         <div class="access-options">
           <button class="access-option primary" id="employeeAccess" type="button">
             <span class="option-icon" aria-hidden="true">
-              <svg class="enterprise-horse" viewBox="0 0 80 48">
-                <g fill="currentColor">
-                  <path d="M3 11c11-4 19-1 27 2 9 4 17 3 24-2 4-3 7-6 10-10-2 8-7 14-14 17-9 4-18 2-27-1-7-3-13-4-20-2z"/>
-                  <path d="M2 19c10-4 18-1 26 2 8 4 17 4 25 0 5-3 9-7 12-11-2 9-7 15-15 18-9 4-18 2-27-2-7-3-14-4-21-2z"/>
-                  <path d="M5 28c9-3 16 0 23 3 8 4 16 4 24 1 5-2 9-6 12-10-2 8-7 14-15 17-9 4-18 2-26-2-6-3-12-4-18-3z"/>
-                  <path d="M54 12c4-3 6-7 7-11l5 5 7-3-2 7c5 3 8 8 9 13l-5 3-4-1c-2 5-6 8-12 10l-6 12c-2-5-6-9-11-11-4-2-5-6-2-10-3-3-2-7 1-10 3-3 7-4 13-4z"/>
-                </g>
-                <circle cx="69" cy="17" r="1.4" fill="var(--option-accent)"/>
-                <path d="M74 25c1 1 2 1 3 1" fill="none" stroke="var(--option-accent)" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
+              <img class="enterprise-horse" src="file:///C:/Users/yaw.acquah/AppData/Roaming/Code/agentSessionData/4c030b97-b4b5-4658-9f99-c4b8f6db3e9f/attachments/07f3926d-957d-419b-bd77-7cd1e695b32f/horse.png" alt="" />
             </span>
             <span class="option-copy">
               <strong>Enterprise email</strong>
@@ -99,9 +101,19 @@ function renderLogin() {
           </button>
         </div>
       </div>
-      <footer class="menu-footer"><span>REAL ESTATE SOFTWARE</span><span>KNOWLEDGE • CREATIVITY • CONNECTION</span></footer>
+      <footer class="menu-footer">
+        <div class="footer-logos" aria-label="Enterprise subsidiaries">
+          <img class="wide-logo-crop" src="assets/insurance.webp" alt="Enterprise Insurance" />
+          <img class="wide-logo-crop trustees-logo" src="assets/trustees.webp" alt="Enterprise Trustees" />
+          <img class="subsidiary-logo" src="assets/Enterprise-Life-Logo_Green.png" alt="Enterprise Life" />
+          <img class="subsidiary-logo" src="assets/acacia.webp" alt="Acacia Health Insurance" />
+          <img class="subsidiary-logo" src="assets/transitions-logo-black-trim.png" alt="Transitions" />
+          <img class="properties-logo" src="assets/Enterprise-Properties-Logo_Terracotta.png" alt="Enterprise Properties" />
+        </div>
+      </footer>
     </section>`;
 
+  document.querySelector(".enterprise-horse").src = "assets/horse.png";
   wireThemeToggle();
   document.querySelector("#employeeAccess").addEventListener("click", () => renderHub("employee"));
   document.querySelector("#guestAccess").addEventListener("click", () => renderHub("guest"));
@@ -115,11 +127,11 @@ function renderHub(role) {
     <section class="hub">
       <header class="topbar">
         ${brandLogo()}
-        <div class="topbar-title">Resource Hub</div>
+        <div class="topbar-title">Enterprise Connect FM</div>
         <div class="topbar-actions">
           ${themeToggle()}
           <span class="role-badge">${isEmployee ? "Enterprise" : "Guest"}</span>
-          <button class="link-button" id="signOut" type="button">Exit hub <span aria-hidden="true">↗</span></button>
+          <button class="link-button" id="signOut" type="button">Exit hub</button>
         </div>
       </header>
       <div class="hub-content">
@@ -127,12 +139,11 @@ function renderHub(role) {
           <div>
             <p class="eyebrow"><span></span> RESOURCE LIBRARY</p>
             <h1>${isEmployee ? "Enterprise" : "Guest"} <span>resources</span></h1>
-            <p>${isEmployee ? "Your complete collection of MRI resources." : "A curated selection of resources for our guests."}</p>
+            <p>${isEmployee ? "Your complete catalogue of Enterprise Facility Management resources." : "A curated selection of resources for our guests."}</p>
           </div>
           <label class="search-wrap">
             <span aria-hidden="true">⌕</span>
             <input class="search" id="search" type="search" placeholder="Search resources..." aria-label="Search resources" />
-            <kbd>/</kbd>
           </label>
         </div>
         <nav class="filters" aria-label="Filter resources by category">
@@ -173,6 +184,7 @@ function renderHub(role) {
           </div>
           <h2>${resource.title}</h2>
           <p>${resource.description}</p>
+          ${resource.file ? `<a class="resource-file-link" href="${encodeURI(resource.file)}" target="_blank" rel="noopener">${resource.fileLabel}</a>` : ""}
         </div>
       </article>`).join("") : `<div class="empty">No resources found. Try another search or category.</div>`;
   }
