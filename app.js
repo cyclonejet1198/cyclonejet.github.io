@@ -77,7 +77,7 @@ function renderLogin() {
         ${themeToggle()}
       </header>
       <div class="menu-content">
-        <h1 class="enterprise-title"><span>Enterprise Connect</span> <span class="title-mark">FM</span></h1>
+        <h1 class="enterprise-title"><span>Properties Connect</span> <span class="title-mark">FM</span></h1>
         <p class="intro">The home of Enterprise Facility Management resources, documentation, training videos, and best practices.</p>
         <div class="menu-divider"><span>CHOOSE YOUR ACCESS</span></div>
         <div class="access-options">
@@ -127,7 +127,7 @@ function renderHub(role) {
     <section class="hub">
       <header class="topbar">
         ${brandLogo()}
-        <div class="topbar-title">Enterprise Connect FM</div>
+        <div class="topbar-title">Properties Connect FM</div>
         <div class="topbar-actions">
           ${themeToggle()}
           <span class="role-badge">${isEmployee ? "Enterprise" : "Guest"}</span>
