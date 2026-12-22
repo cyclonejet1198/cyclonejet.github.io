@@ -1,22 +1,268 @@
-const resources = [
-  { type: "Documentation", title: "Assurance Report", description: "Property Central 2026 1H ISAE 3402 Type 2 report.", access: "employee", image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=82", file: "assets/Enterprise Docs/MRI (MDA) - Property Central - 2026 1H ISAE 3402 Type 2 - Report.pdf", fileLabel: "View report" },
-  { type: "Documentation", title: "Support Article - Tenant Bulk Communication", description: "Guidance for sending bulk communications to tenants.", access: "employee", image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=82", file: "assets/Enterprise Docs/Support Article - Tenant Bulk Communication.pdf", fileLabel: "View support article (PDF)" },
-  { type: "Artwork", title: "Campaign Artwork Pack", description: "Current artwork assets for internal campaigns.", access: "employee", image: "https://images.unsplash.com/photo-1573164574511-73c773193279?auto=format&fit=crop&w=900&q=82" },
-  { type: "Campaign", title: "Campaign Resource Library", description: "Plans, toolkits, and campaign materials.", access: "employee", image: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=82" },
-  { type: "Publication", title: "Corporate Publications", description: "Reports, brochures, and official publications.", access: "all", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=82" },
-  { type: "Video", title: "How to Make a Service Request", description: "Learn how to submit a service request in MRI.", access: "all", video: "assets/videos/MRI-how to make a sevice request.mp4" },
-  { type: "Video", title: "Add MRI to an iPhone", description: "Set up MRI on an iPhone.", access: "all", video: "assets/videos/How to add on phone(iPhone) - MRI.mp4" },
-  { type: "Video", title: "Add MRI to an Android Phone", description: "Set up MRI on an Android phone.", access: "all", video: "assets/videos/How to add on phone(android) - MRI.mp4" },
-  { type: "Video", title: "How a Vendor Can Raise a Quotation", description: "A guide for vendors raising quotations in MRI.", access: "all", video: "assets/videos/How a vendor can raise a quotation - MRI.mp4" },
-  { type: "Communication", title: "Media and Press Resources", description: "Approved media information and public links.", access: "all", image: "https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=900&q=82" },
-  { type: "Communication", title: "MRI SPOC Portal Access", description: "Use the QR code for quick access to the MRI SPOC portal.", access: "all", image: "https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=900&q=82", file: "assets/MRI QR CODE LOGIN.pdf", fileLabel: "View QR guide" },
-  { type: "Documentation", title: "Brand Guidelines", description: "Logos, typography, and approved visual standards.", access: "employee", image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=82" }
+const artworkCollections = [
+  {
+    id: "operations",
+    label: "Partner services",
+    kicker: "OUR PARTNERS IN ACTION",
+    title: "The people behind better spaces",
+    description: "A dependable network of specialists delivering the everyday services that keep properties safe, comfortable, and running smoothly.",
+    photos: [
+      { title: "Electrical systems check", description: "A technician checks an electrical panel.", image: "assets/DIY/5077.jpg", layout: "feature" },
+      { title: "Site security", description: "A security professional supports a safe building.", image: "assets/DIY/95848.jpg", layout: "portrait" },
+      { title: "Reception and guest services", description: "A guest is welcomed at a reception desk.", image: "assets/DIY/96635.jpg", layout: "reception" },
+      { title: "Air-conditioning maintenance", description: "A technician services an indoor air-conditioning unit.", image: "assets/DIY/magnific_checking-conditioner-1098-17787_cp6Dww60eP.jpeg", layout: "standard" },
+      { title: "Shared-space cleaning", description: "A facilities team member cleans a shared space.", image: "assets/DIY/magnific_full-shot-man-pushing-elevator-button-23-2149345535_ksaLm6M16B.jpeg", layout: "standard" },
+      { title: "Electrical maintenance", description: "A technician works on electrical equipment.", image: "assets/DIY/magnific_male-electrician-works-switchboard-with-electrical-connecting-cable-169016-52876_1lfSebKr4r.jpeg", layout: "portrait" },
+      { title: "Plumbing repairs", description: "A plumber repairs an under-sink connection.", image: "assets/DIY/magnific_plumbing-professional-doing-his-job-23-2150721538_9ZsRleYNYZ.jpeg", layout: "standard" }
+    ]
+  },
+  {
+    id: "properties",
+    label: "Office spaces",
+    kicker: "",
+    title: "A look inside our spaces",
+    description: "Explore a selection of office spaces, reception areas, and shared workplaces from across our property portfolio.",
+    photos: [
+      { title: "Our office exterior", description: "A modern office building set within the city.", image: "assets/properties/Designer (4).png", layout: "feature" },
+      { title: "Advantage Place", description: "An aerial view of Advantage Place and its grounds.", image: "assets/properties/Designer (5).png", layout: "standard" },
+      { title: "Reception", description: "A bright Enterprise reception and customer service area.", image: "assets/properties/Designer (6).png", layout: "standard" },
+      { title: "High Street Office Spaces", description: "A spacious, light-filled High Street office reception.", image: "assets/properties/Designer (7).png", layout: "standard" },
+      { title: "Everyday workspaces", description: "A contemporary office interior with Enterprise branding.", image: "assets/properties/Designer (8).png", layout: "standard" }
+    ]
+  }
 ];
 
+const vendorPartners = [
+  { name: "Elesca Engineering Services", logo: "assets/videos & logos/elesca.png" },
+  { name: "BDZ", logo: "assets/videos & logos/bdz.png" },
+  { name: "Spaklean Company Limited", logo: "assets/videos & logos/spaklean.jfif" },
+  { name: "Kenthouse Security Company", logo: "assets/videos & logos/kentg.png" },
+  { name: "G4S", logo: "assets/videos & logos/G4S.jpg" },
+  { name: "West Wings Consult", logo: "assets/videos & logos/wwc.png" },
+  { name: "G&J Technical Services", logo: "assets/videos & logos/G&J.png" },
+  { name: "Protea Control Group Ltd", logo: "assets/videos & logos/proteacoin.png" },
+  { name: "TidyUp247 Facilities Management", logo: "assets/videos & logos/tidy.png" },
+  { name: "Safeflex Way Water Technology", logo: "assets/videos & logos/safeflex.png" }
+];
+
+const artworkResources = artworkCollections.flatMap(collection => collection.photos.map(photo => ({
+  ...photo,
+  type: "Artwork",
+  collection: collection.id,
+  collectionLabel: collection.label
+})));
+
+const resources = [
+  ...artworkResources,
+  { type: "Campaign", title: "Campaign Resource Library", description: "Plans, toolkits, and campaign materials.", image: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=82" },
+  { type: "Publication", title: "Corporate Publications", description: "Reports, brochures, and official publications.", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=82" },
+  { type: "Video", title: "How to Make a Service Request", description: "Learn how to submit a service request in MRI.", video: "assets/videos/MRI-how to make a sevice request.mp4" },
+  { type: "Video", title: "Add MRI to an iPhone", description: "Set up MRI on an iPhone.", video: "assets/videos/How to add on phone(iPhone) - MRI.mp4" },
+  { type: "Video", title: "Add MRI to an Android Phone", description: "Set up MRI on an Android phone.", video: "assets/videos/How to add on phone(android) - MRI.mp4" },
+  { type: "Video", title: "How a Vendor Can Raise a Quotation", description: "A guide for vendors raising quotations in MRI.", video: "assets/videos/How a vendor can raise a quotation - MRI.mp4" },
+  { type: "Communication", title: "Media and Press Resources", description: "Approved media information and public links.", image: "https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=900&q=82" },
+  { type: "Communication", title: "MRI SPOC Portal Access", description: "Use the QR code for quick access to the MRI SPOC portal.", image: "https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=900&q=82", file: "assets/MRI QR CODE LOGIN.pdf", fileLabel: "View QR guide" },
+];
+
+const oneDriveFolder = "OneDrive_1_12-15-2026";
+const documentationGroups = [
+  { folder: "", files: [
+    "Enterprise Properties LTD PCR SOW (002) Signed.pdf",
+    "Property Central - Capture Expenses.pdf",
+    "Property Central - Capturing Suppliers.pdf",
+    "Property Central - Execute Payments.pdf"
+  ] },
+  { folder: "MRI", files: [
+    "5. Testing Log.xlsx",
+    "Enterprise Properties LTD PCR SOW (002) Signed.pdf",
+    "MRI Project Update Document.pptm",
+    "Property Central - Capture Expenses.pdf",
+    "Property Central - Capturing Suppliers.pdf",
+    "Property Central - Execute Payments.pdf",
+    "Training Office Segmentation 2024.xlsx",
+    "User Rights MRI Software.xlsx"
+  ] },
+  { folder: "MRI/FinancialsCash Book Processing", files: [
+    "MDA Property Manager - Asset Register.pdf",
+    "MDA Property Manager - Cash Book Reconciliation.pdf",
+    "MDA Property Manager - Projections and Budgets.pdf",
+    "MDA22 - MDA Property Manager - Processes - Internal GL - Special Journals.pdf",
+    "MDA23 - MDA Property Manager - Processes - External GL and Cash Book Links.pdf",
+    "MDA26 - MDA Property Manager - Processes - Insurance & Replacement Values.pdf",
+    "MDA27 - MDA Property Manager - Processes - Key Performance Indicators (KPI).pdf",
+    "MDA30 - MDA Property Manager - Processes - Valuations & Investment Analysis.pdf",
+    "Property Central - Online Portals.pdf"
+  ] },
+  { folder: "MRI/Project Plan", files: [
+    "Project plan.docx"
+  ] },
+  { folder: "MRI/Setup & Master Data", files: [
+    "Property Central - Capturing Owner Corporations.pdf",
+    "Property Central - Capturing Properties.pdf",
+    "Property Central - Capturing Suppliers.pdf",
+    "Property Central - Capturing Tenants.pdf",
+    "Property Central - Setup Financial.pdf",
+    "Property Central - Setup Property Portfolio.pdf"
+  ] },
+  { folder: "MRI/Setup", files: [
+    "MRI Training Academy - Live Training (Sign Up_ Course Registration_ Confirmation and Connecting).pdf",
+    "Property Central - Access Control.pdf",
+    "Property Central - Activity Audit.pdf",
+    "Property Central - Backup Database.pdf",
+    "Property Central - Setup Checklist Templates.pdf",
+    "Property Central - Setup Contacts.pdf",
+    "Property Central - Setup Email Settings.pdf",
+    "Property Central - Setup Email Templates.pdf",
+    "Property Central - Update Test Database.pdf"
+  ] },
+  { folder: "MRI/Supplier Processing", files: [
+    "MDA Property Manager - Processes - Basic Owner Corporation Reporting.pdf",
+    "MDA Property Manager - Processes - Cash Flow Control.pdf",
+    "MDA Property Manager - Processes - Payments - Execute Payments.pdf",
+    "Property Central - Capture Expenses.pdf",
+    "Property Central - Facilities Management.pdf",
+    "Property Central - Managing Agent Context.pdf",
+    "Property Central - Supplier Statement Reconciliation..pdf"
+  ] },
+  { folder: "MRI/TenantClient Processing", files: [
+    "MDA Property Manager - Communication to Meter Reading Companies.pdf",
+    "MDA Property Manager - Debit Order.pdf",
+    "MDA Property Manager - Processes - Bill Tenants.pdf",
+    "MDA Property Manager - Processes - Collect Money - Debit Orders.pdf",
+    "MDA Property Manager - Processes - Customer Relationship Management.pdf",
+    "MDA Property Manager - Processes - Manage Space & Leases - Prospective Tenants.pdf",
+    "Property Central - Bulk Communication Log.pdf",
+    "Property Central - Credit Control.pdf",
+    "Property Central - General Transaction Entry.pdf",
+    "Property Central - Generate Billing from Leases.pdf",
+    "Property Central - Import Metered Charges.pdf",
+    "Property Central - Manage Space & Leases.pdf",
+    "Property Central - Receipting.pdf",
+    "Property Central - Tenant Month End Procedure.pdf",
+    "Property Central - Tenant Statements.pdf"
+  ] },
+  { folder: "FinancialsCash Book Processing", files: [
+    "MDA Property Manager - Asset Register.pdf",
+    "MDA Property Manager - Cash Book Reconciliation.pdf",
+    "MDA Property Manager - Projections and Budgets.pdf",
+    "MDA22 - MDA Property Manager - Processes - Internal GL - Special Journals.pdf",
+    "MDA23 - MDA Property Manager - Processes - External GL and Cash Book Links.pdf",
+    "MDA26 - MDA Property Manager - Processes - Insurance & Replacement Values.pdf",
+    "MDA27 - MDA Property Manager - Processes - Key Performance Indicators (KPI).pdf",
+    "MDA30 - MDA Property Manager - Processes - Valuations & Investment Analysis.pdf",
+    "Property Central - Online Portals.pdf"
+  ] },
+  { folder: "Project Plan", files: [
+    "Project plan.docx"
+  ] },
+  { folder: "Setup & Master Data", files: [
+    "Property Central - Capturing Owner Corporations.pdf",
+    "Property Central - Capturing Properties.pdf",
+    "Property Central - Capturing Suppliers.pdf",
+    "Property Central - Capturing Tenants.pdf",
+    "Property Central - Setup Financial.pdf",
+    "Property Central - Setup Property Portfolio.pdf"
+  ] },
+  { folder: "Setup", files: [
+    "MRI Training Academy - Live Training (Sign Up_ Course Registration_ Confirmation and Connecting).pdf",
+    "Property Central - Access Control.pdf",
+    "Property Central - Activity Audit.pdf",
+    "Property Central - Backup Database.pdf",
+    "Property Central - Setup Checklist Templates.pdf",
+    "Property Central - Setup Contacts.pdf",
+    "Property Central - Setup Email Settings.pdf",
+    "Property Central - Setup Email Templates.pdf",
+    "Property Central - Update Test Database.pdf"
+  ] },
+  { folder: "Supplier Processing", files: [
+    "MDA Property Manager - Processes - Basic Owner Corporation Reporting.pdf",
+    "MDA Property Manager - Processes - Cash Flow Control.pdf",
+    "MDA Property Manager - Processes - Payments - Execute Payments.pdf",
+    "Property Central - Capture Expenses.pdf",
+    "Property Central - Facilities Management.pdf",
+    "Property Central - Managing Agent Context.pdf",
+    "Property Central - Supplier Statement Reconciliation..pdf"
+  ] },
+  { folder: "Tenant Setup", files: [
+    "PCM03 - MRI Property Central - Master Data - Tenants.pdf",
+    "Support Article - T06 How To Vacate A Tenant.pdf",
+    "Support Article - T07 How To Renew A Tenants Lease Agreement.pdf"
+  ] },
+  { folder: "TenantClient Processing", files: [
+    "MDA Property Manager - Communication to Meter Reading Companies.pdf",
+    "MDA Property Manager - Debit Order.pdf",
+    "MDA Property Manager - Processes - Bill Tenants.pdf",
+    "MDA Property Manager - Processes - Collect Money - Debit Orders.pdf",
+    "MDA Property Manager - Processes - Customer Relationship Management.pdf",
+    "MDA Property Manager - Processes - Manage Space & Leases - Prospective Tenants.pdf",
+    "PCM03 - MRI Property Central - Master Data - Tenants.pdf",
+    "Property Central - Bulk Communication Log.pdf",
+    "Property Central - Credit Control.pdf",
+    "Property Central - General Transaction Entry.pdf",
+    "Property Central - Generate Billing from Leases.pdf",
+    "Property Central - Import Metered Charges.pdf",
+    "Property Central - Manage Space & Leases.pdf",
+    "Property Central - Receipting.pdf",
+    "Property Central - Tenant Month End Procedure.pdf",
+    "Property Central - Tenant Statements.pdf",
+    "Support Article - T06 How To Vacate A Tenant.pdf",
+    "Support Article - T07 How To Renew A Tenants Lease Agreement.pdf"
+  ] },
+  { folder: "Others", files: [
+    "5. Testing Log.xlsx",
+    "MRI Project Update Document.pptm",
+    "Training Office Segmentation 2024.xlsx",
+    "User Rights MRI Software.xlsx"
+  ] }
+];
+
+const documentationThumbnails = ["assets/doc3.webp", "assets/doc4.webp", "assets/doc5.jpg"];
+
+const generatedDocumentationResources = documentationGroups.flatMap(({ folder, files }, groupIndex) => files.map(fileName => {
+  const extension = fileName.slice(fileName.lastIndexOf(".") + 1).toUpperCase();
+  const title = fileName.slice(0, fileName.lastIndexOf(".")).replace(/[. ]+$/, "");
+  const relativePath = [oneDriveFolder, folder, fileName].filter(Boolean).join("/");
+  const folderLabel = folder ? folder.split("/").join(" / ") : "Top level";
+  return {
+    type: "Documentation",
+    title,
+    description: `${folderLabel} - ${extension} file`,
+    folder: folderLabel,
+    image: documentationThumbnails[groupIndex % documentationThumbnails.length],
+    file: `assets/Enterprise Docs/${relativePath}`,
+    fileLabel: `Open ${extension} file`
+  };
+}));
+
+const documentationFolderPriority = folder => folder === "Top level" ? 0 : folder.startsWith("MRI") ? 2 : 1;
+const uniqueDocumentationResources = new Map();
+for (const resource of generatedDocumentationResources) {
+  const fileName = resource.file.slice(resource.file.lastIndexOf("/") + 1).toLowerCase();
+  const existing = uniqueDocumentationResources.get(fileName);
+  if (!existing || documentationFolderPriority(resource.folder) < documentationFolderPriority(existing.folder)) {
+    uniqueDocumentationResources.set(fileName, resource);
+  }
+}
+resources.unshift(...uniqueDocumentationResources.values());
+
+const documentationResources = resources.filter(resource => resource.type === "Documentation");
 const app = document.querySelector("#app");
 
 function brandLogo() {
-  return `<a class="brand-home" href="index.html"><img class="brand-logo" src="assets/MRI_Software_Logo.jpg" alt="MRI Real Estate Software" /></a>`;
+  return `<a class="brand-home" href="index.html"><img class="brand-logo" src="assets/Enterprise-Properties-Logo_Terracotta.png" alt="Enterprise Properties" /></a>`;
+}
+
+function socialLinksMarkup() {
+  return `<nav class="social-links" aria-label="Enterprise Properties social media">
+    <a class="social-link social-link--facebook" href="https://www.facebook.com/people/Enterprise-Properties/61553545473867/" target="_blank" rel="noopener noreferrer" aria-label="Enterprise Properties on Facebook" title="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.019 4.388 11.002 10.125 11.854v-8.385H7.078v-3.469h3.047V9.429c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235V7.92h-1.513c-1.491 0-1.956.931-1.956 1.886v2.267h3.328l-.532 3.469h-2.796v8.385C19.612 23.075 24 18.092 24 12.073Z"/></svg>
+    </a>
+    <a class="social-link social-link--instagram" href="https://www.instagram.com/enterprisepropertiesgh" target="_blank" rel="noopener noreferrer" aria-label="Enterprise Properties on Instagram" title="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Zm5.7-3.9a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z"/></svg>
+    </a>
+    <a class="social-link social-link--linkedin" href="https://www.linkedin.com/company/enterpriseproperties/" target="_blank" rel="noopener noreferrer" aria-label="Enterprise Properties on LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.9H4.97V9.37h2.96v9.53ZM6.45 8.07a1.72 1.72 0 1 1 .02-3.44 1.72 1.72 0 0 1-.02 3.44ZM19 18.9h-2.95v-4.64c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.72H9.76V9.37h2.83v1.3h.04c.39-.74 1.36-1.52 2.8-1.52 3 0 3.57 1.98 3.57 4.56v5.19Z"/></svg>
+    </a>
+  </nav>`;
 }
 
 function themeToggle() {
@@ -47,9 +293,358 @@ function wireThemeToggle() {
   });
 }
 
-function resourceThumbnail(resource) {
+function footerLogoEditorMarkup() {
+  if (!new URLSearchParams(window.location.search).has("logo-editor")) return "";
+
+  return `<div class="footer-logo-editor">
+    <button class="footer-logo-editor-toggle" type="button" aria-expanded="true" aria-controls="footerLogoEditorPanel">Hide controls</button>
+    <section class="footer-logo-editor-panel" id="footerLogoEditorPanel" aria-label="Footer logo adjustments">
+      <div class="footer-logo-editor-heading">
+        <div>
+          <strong>Adjust footer logos</strong>
+          <p>Changes are temporary and reset when the page reloads.</p>
+        </div>
+      </div>
+      <label for="footerLogoChoice">Logo</label>
+      <select id="footerLogoChoice"></select>
+      <label class="footer-logo-editor-fit-label" for="footerLogoFit">Fit</label>
+      <select id="footerLogoFit">
+        <option value="contain">Contain</option>
+        <option value="cover">Cover</option>
+      </select>
+      <div class="footer-logo-editor-range">
+        <label for="footerLogoX">Horizontal position <output id="footerLogoXValue">50%</output></label>
+        <input id="footerLogoX" type="range" min="0" max="100" step="1" value="50" />
+      </div>
+      <div class="footer-logo-editor-range">
+        <label for="footerLogoY">Vertical position <output id="footerLogoYValue">50%</output></label>
+        <input id="footerLogoY" type="range" min="0" max="100" step="1" value="50" />
+      </div>
+      <div class="footer-logo-editor-range">
+        <label for="footerLogoScale">Scale <output id="footerLogoScaleValue">100%</output></label>
+        <input id="footerLogoScale" type="range" min="50" max="180" step="1" value="100" />
+      </div>
+      <div class="footer-logo-editor-actions">
+        <button class="reset-current" type="button">Reset selected</button>
+        <button class="reset-all" type="button">Reset all</button>
+      </div>
+    </section>
+  </div>`;
+}
+
+function subsidiaryFooterMarkup() {
+  return `<footer class="menu-footer">
+    <div class="footer-logos" aria-label="Enterprise subsidiaries">
+      <div class="footer-logo-tile"><img src="assets/group-logo no bg.png" alt="Enterprise Group" /></div>
+      <div class="footer-logo-tile"><img src="assets/Enterprise-Insurance-logo_Blue no bg.png" alt="Enterprise Insurance" /></div>
+      <div class="footer-logo-tile"><img src="assets/Enterprise-Trustees-Logo_Rich-Purple-nj25 no bg.png" alt="Enterprise Trustees" /></div>
+      <div class="footer-logo-tile"><img src="assets/Enterprise-Life-Logo_Green.png" alt="Enterprise Life" /></div>
+      <div class="footer-logo-tile"><img src="assets/Designer (3).png" alt="Acacia Health Insurance" /></div>
+      <div class="footer-logo-tile"><img src="assets/transitions-logo-black-trim.png" alt="Transitions" /></div>
+    </div>
+    ${footerLogoEditorMarkup()}
+  </footer>`;
+}
+
+function wireFooterLogoEditor() {
+  const editor = document.querySelector(".footer-logo-editor");
+  if (!editor) return;
+
+  const states = Array.from(document.querySelectorAll(".footer-logo-tile img")).map(image => {
+    const tile = image.closest(".footer-logo-tile");
+    const defaultFit = tile.classList.contains("footer-logo-tile--fill") ? "cover" : "contain";
+    const defaultScale = tile.classList.contains("footer-logo-tile--trustees") ? 100 : defaultFit === "cover" ? 117 : 100;
+    return { image, defaultFit, defaultScale, fit: defaultFit, x: 50, y: 50, scale: defaultScale };
+  });
+  const choice = editor.querySelector("#footerLogoChoice");
+  const fit = editor.querySelector("#footerLogoFit");
+  const x = editor.querySelector("#footerLogoX");
+  const y = editor.querySelector("#footerLogoY");
+  const scale = editor.querySelector("#footerLogoScale");
+  const panel = editor.querySelector(".footer-logo-editor-panel");
+  const toggle = editor.querySelector(".footer-logo-editor-toggle");
+  const currentState = () => states[Number(choice.value)];
+
+  choice.innerHTML = states.map((state, index) => `<option value="${index}">${state.image.alt}</option>`).join("");
+
+  function syncControls() {
+    const state = currentState();
+    fit.value = state.fit;
+    x.value = state.x;
+    y.value = state.y;
+    scale.value = state.scale;
+    editor.querySelector("#footerLogoXValue").textContent = `${state.x}%`;
+    editor.querySelector("#footerLogoYValue").textContent = `${state.y}%`;
+    editor.querySelector("#footerLogoScaleValue").textContent = `${state.scale}%`;
+  }
+
+  function applyState(state) {
+    state.image.style.objectFit = state.fit;
+    state.image.style.objectPosition = `${state.x}% ${state.y}%`;
+    state.image.style.setProperty("--logo-scale", String(state.scale / 100));
+  }
+
+  function resetState(state) {
+    state.fit = state.defaultFit;
+    state.x = 50;
+    state.y = 50;
+    state.scale = state.defaultScale;
+    state.image.style.removeProperty("object-fit");
+    state.image.style.removeProperty("object-position");
+    state.image.style.removeProperty("--logo-scale");
+  }
+
+  choice.addEventListener("change", syncControls);
+  fit.addEventListener("change", () => {
+    currentState().fit = fit.value;
+    applyState(currentState());
+  });
+
+  [[x, "x", "footerLogoXValue"], [y, "y", "footerLogoYValue"], [scale, "scale", "footerLogoScaleValue"]]
+    .forEach(([input, property, outputId]) => {
+      input.addEventListener("input", () => {
+        const state = currentState();
+        state[property] = Number(input.value);
+        editor.querySelector(`#${outputId}`).textContent = `${input.value}%`;
+        applyState(state);
+      });
+    });
+
+  editor.querySelector(".reset-current").addEventListener("click", () => {
+    resetState(currentState());
+    syncControls();
+  });
+
+  editor.querySelector(".reset-all").addEventListener("click", () => {
+    states.forEach(resetState);
+    syncControls();
+  });
+
+  toggle.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute("aria-expanded", String(!panel.hidden));
+    toggle.textContent = panel.hidden ? "Show controls" : "Hide controls";
+  });
+
+  syncControls();
+}
+
+function escapePreviewHtml(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function parseOfficeXml(source, fileName) {
+  const xml = new DOMParser().parseFromString(source, "application/xml");
+  if (xml.getElementsByTagName("parsererror").length) {
+    throw new Error(`Could not read ${fileName}.`);
+  }
+  return xml;
+}
+
+function normalizeZipPath(path) {
+  const segments = [];
+  for (const segment of path.replace(/\\/g, "/").split("/")) {
+    if (!segment || segment === ".") continue;
+    if (segment === "..") segments.pop();
+    else segments.push(segment);
+  }
+  return segments.join("/");
+}
+
+async function openZipArchive(buffer) {
+  const bytes = new Uint8Array(buffer);
+  const view = new DataView(buffer);
+  let endOffset = -1;
+  for (let offset = bytes.length - 22; offset >= Math.max(0, bytes.length - 65557); offset -= 1) {
+    if (view.getUint32(offset, true) === 0x06054b50 && offset + 22 + view.getUint16(offset + 20, true) === bytes.length) {
+      endOffset = offset;
+      break;
+    }
+  }
+  if (endOffset < 0) throw new Error("The document is not a supported Office archive.");
+
+  const entryCount = view.getUint16(endOffset + 10, true);
+  let directoryOffset = view.getUint32(endOffset + 16, true);
+  const entries = new Map();
+  const decoder = new TextDecoder();
+
+  for (let index = 0; index < entryCount; index += 1) {
+    if (view.getUint32(directoryOffset, true) !== 0x02014b50) {
+      throw new Error("The Office archive directory is invalid.");
+    }
+    const flags = view.getUint16(directoryOffset + 8, true);
+    const compression = view.getUint16(directoryOffset + 10, true);
+    const compressedSize = view.getUint32(directoryOffset + 20, true);
+    const fileNameLength = view.getUint16(directoryOffset + 28, true);
+    const extraLength = view.getUint16(directoryOffset + 30, true);
+    const commentLength = view.getUint16(directoryOffset + 32, true);
+    const localOffset = view.getUint32(directoryOffset + 42, true);
+    const fileNameStart = directoryOffset + 46;
+    const fileName = decoder.decode(bytes.subarray(fileNameStart, fileNameStart + fileNameLength));
+    entries.set(fileName, { flags, compression, compressedSize, localOffset });
+    directoryOffset = fileNameStart + fileNameLength + extraLength + commentLength;
+  }
+
+  async function read(fileName, optional) {
+    const entry = entries.get(fileName);
+    if (!entry) {
+      if (optional) return null;
+      throw new Error(`The Office file is missing ${fileName}.`);
+    }
+    if (entry.flags & 1) throw new Error("Password-protected Office files cannot be previewed.");
+    if (view.getUint32(entry.localOffset, true) !== 0x04034b50) {
+      throw new Error(`The Office archive entry ${fileName} is invalid.`);
+    }
+
+    const localNameLength = view.getUint16(entry.localOffset + 26, true);
+    const localExtraLength = view.getUint16(entry.localOffset + 28, true);
+    const dataStart = entry.localOffset + 30 + localNameLength + localExtraLength;
+    const compressed = bytes.slice(dataStart, dataStart + entry.compressedSize);
+    if (entry.compression === 0) return decoder.decode(compressed);
+    if (entry.compression !== 8) throw new Error(`The compression used by ${fileName} is not supported.`);
+
+    const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return decoder.decode(await new Response(stream).arrayBuffer());
+  }
+
+  return { entries, read };
+}
+
+function excelColumnName(index) {
+  let column = "";
+  for (let value = index + 1; value > 0; value = Math.floor((value - 1) / 26)) {
+    column = String.fromCharCode(65 + (value - 1) % 26) + column;
+  }
+  return column;
+}
+
+function renderWorksheetTable(sheet) {
+  const header = Array.from({ length: sheet.columnCount }, (_, index) => `<th scope="col">${excelColumnName(index)}</th>`).join("");
+  const body = sheet.rows.map(row => `
+    <tr>
+      <th scope="row">${escapePreviewHtml(row.number)}</th>
+      ${Array.from({ length: sheet.columnCount }, (_, index) => `<td>${escapePreviewHtml(row.values[index] || "")}</td>`).join("")}
+    </tr>`).join("");
+  return `<div class="preview-table-wrap"><table class="preview-spreadsheet"><thead><tr><th></th>${header}</tr></thead><tbody>${body || `<tr><td colspan="${sheet.columnCount + 1}">No cell data in this worksheet.</td></tr>`}</tbody></table></div>`;
+}
+
+async function createSpreadsheetPreview(archive) {
+  const workbook = parseOfficeXml(await archive.read("xl/workbook.xml"), "workbook.xml");
+  const relationships = parseOfficeXml(await archive.read("xl/_rels/workbook.xml.rels"), "workbook relationships");
+  const targets = new Map(Array.from(relationships.getElementsByTagNameNS("*", "Relationship"), relationship => [
+    relationship.getAttribute("Id"),
+    relationship.getAttribute("Target")
+  ]));
+  const sharedStringsSource = await archive.read("xl/sharedStrings.xml", true);
+  const sharedStringsXml = sharedStringsSource ? parseOfficeXml(sharedStringsSource, "shared strings") : null;
+  const sharedStrings = sharedStringsXml
+    ? Array.from(sharedStringsXml.getElementsByTagNameNS("*", "si"), item =>
+      Array.from(item.getElementsByTagNameNS("*", "t"), node => node.textContent).join(""))
+    : [];
+  const workbookSheets = Array.from(workbook.getElementsByTagNameNS("*", "sheet"));
+  const sheets = [];
+
+  for (const workbookSheet of workbookSheets) {
+    const relationshipId = workbookSheet.getAttribute("r:id");
+    const target = targets.get(relationshipId);
+    if (!target) continue;
+    const path = target.startsWith("/") ? normalizeZipPath(target) : normalizeZipPath(`xl/${target}`);
+    const sheetXml = parseOfficeXml(await archive.read(path), path);
+    const sourceRows = Array.from(sheetXml.getElementsByTagNameNS("*", "row")).slice(0, 50);
+    let columnCount = 0;
+    const rows = sourceRows.map((row, rowIndex) => {
+      const values = [];
+      for (const cell of Array.from(row.getElementsByTagNameNS("*", "c"))) {
+        const reference = cell.getAttribute("r") || "";
+        const letters = reference.match(/^[A-Z]+/i);
+        const columnIndex = letters
+          ? Array.from(letters[0].toUpperCase()).reduce((value, letter) => value * 26 + letter.charCodeAt(0) - 64, 0) - 1
+          : values.length;
+        if (columnIndex >= 16) continue;
+        const valueNode = cell.getElementsByTagNameNS("*", "v")[0];
+        const formulaNode = cell.getElementsByTagNameNS("*", "f")[0];
+        const inlineText = Array.from(cell.getElementsByTagNameNS("*", "t"), node => node.textContent).join("");
+        const rawValue = valueNode ? valueNode.textContent : "";
+        const type = cell.getAttribute("t");
+        let value = rawValue;
+        if (type === "s") value = sharedStrings[Number(rawValue)] || "";
+        else if (type === "inlineStr") value = inlineText;
+        else if (type === "b") value = rawValue === "1" ? "TRUE" : "FALSE";
+        else if (!rawValue && formulaNode) value = `=${formulaNode.textContent}`;
+        values[columnIndex] = value;
+        columnCount = Math.max(columnCount, columnIndex + 1);
+      }
+      return { number: row.getAttribute("r") || rowIndex + 1, values };
+    });
+    sheets.push({ name: workbookSheet.getAttribute("name") || `Sheet ${sheets.length + 1}`, rows, columnCount: Math.max(columnCount, 1) });
+  }
+
+  if (!sheets.length) throw new Error("No worksheets were found in this workbook.");
+  const options = sheets.map((sheet, index) => `<option value="${index}">${escapePreviewHtml(sheet.name)}</option>`).join("");
+  return {
+    sheets,
+    html: `<section class="spreadsheet-preview">
+      <p class="preview-note">Showing up to 50 rows and 16 columns per worksheet. Formatting is simplified.</p>
+      <label class="preview-sheet-picker">Worksheet <select id="previewSheetSelect">${options}</select></label>
+      <div id="previewSheetContent">${renderWorksheetTable(sheets[0])}</div>
+    </section>`
+  };
+}
+
+async function createDocumentPreview(archive) {
+  const documentXml = parseOfficeXml(await archive.read("word/document.xml"), "document.xml");
+  const paragraphs = Array.from(documentXml.getElementsByTagNameNS("*", "p"))
+    .map(paragraph => Array.from(paragraph.getElementsByTagNameNS("*", "t"), node => node.textContent).join(""))
+    .filter(text => text.trim());
+  return `<section class="office-text-preview">
+    <p class="preview-note">Text preview. Original page layout, images and advanced formatting may differ.</p>
+    ${paragraphs.length ? paragraphs.map(text => `<p>${escapePreviewHtml(text)}</p>`).join("") : "<p>No text content was found in this document.</p>"}
+  </section>`;
+}
+
+async function createPresentationPreview(archive) {
+  const slideNames = Array.from(archive.entries.keys())
+    .filter(name => /^ppt\/slides\/slide\d+\.xml$/i.test(name))
+    .sort((a, b) => Number(a.match(/slide(\d+)/i)[1]) - Number(b.match(/slide(\d+)/i)[1]));
+  if (!slideNames.length) throw new Error("No slides were found in this presentation.");
+
+  const slides = [];
+  for (const [index, slideName] of slideNames.entries()) {
+    const slideXml = parseOfficeXml(await archive.read(slideName), slideName);
+    const paragraphs = Array.from(slideXml.getElementsByTagNameNS("*", "p"))
+      .map(paragraph => Array.from(paragraph.getElementsByTagNameNS("*", "t"), node => node.textContent).join(""))
+      .filter(text => text.trim());
+    slides.push(`<section class="preview-slide">
+      <h3>Slide ${index + 1}</h3>
+      ${paragraphs.length ? paragraphs.map(text => `<p>${escapePreviewHtml(text)}</p>`).join("") : "<p>No text content on this slide.</p>"}
+    </section>`);
+  }
+  return `<section class="office-text-preview">
+    <p class="preview-note">Text preview. Slide layouts, images, charts and animations are not included.</p>
+    ${slides.join("")}
+  </section>`;
+}
+
+async function createOfficePreview(file, extension) {
+  const response = await fetch(encodeURI(file));
+  if (!response.ok) throw new Error(`Could not load the file (${response.status}).`);
+  const archive = await openZipArchive(await response.arrayBuffer());
+  if (extension === "xlsx") return createSpreadsheetPreview(archive);
+  if (extension === "docx") return createDocumentPreview(archive);
+  if (extension === "pptm") return createPresentationPreview(archive);
+  throw new Error(`No in-browser preview is available for .${extension} files.`);
+}
+
+function resourceThumbnail(resource, previewIndex) {
   const type = resource.type;
   const isVideo = Boolean(resource.video);
+  const fileType = resource.file ? resource.file.slice(resource.file.lastIndexOf(".") + 1).toUpperCase() : "FILE";
   const media = isVideo
     ? `<video class="resource-video" controls preload="metadata" playsinline aria-label="${resource.title}">
         <source src="${encodeURI(resource.video)}" type="video/mp4" />
@@ -57,89 +652,210 @@ function resourceThumbnail(resource) {
       </video>`
     : resource.image
       ? `<img class="resource-photo" src="${resource.image}" alt="" loading="lazy" decoding="async" />`
-      : `<span class="resource-file-preview">PDF</span>`;
+      : `<span class="resource-file-preview">${fileType}</span>`;
   const thumbnail = `<div class="resource-thumb thumb-${type.toLowerCase()}${isVideo ? " video-thumb" : ""}"${isVideo ? "" : ' aria-hidden="true"'}>
     ${media}
     ${isVideo ? "" : `<span class="thumb-label">${type}</span>`}
   </div>`;
   return resource.file
-    ? `<a class="resource-thumb-link" href="${encodeURI(resource.file)}" target="_blank" rel="noopener" aria-label="Open ${resource.title}">${thumbnail}</a>`
+    ? `<button class="resource-thumb-link" data-preview-index="${previewIndex}" type="button" aria-label="Preview ${resource.title}">${thumbnail}</button>`
+    : resource.type === "Artwork"
+      ? `<button class="resource-thumb-link" data-preview-index="${previewIndex}" type="button" aria-label="Open artwork preview for ${resource.title}">${thumbnail}</button>`
     : thumbnail;
 }
 
-function renderLogin() {
+function artworkShowcaseMarkup(artworks) {
+  return `<section class="artwork-exhibit" aria-labelledby="artworkExhibitIntro">
+    <header class="artwork-exhibit-intro">
+      <p id="artworkExhibitIntro">Explore the spaces we manage and meet the specialists who help keep them welcoming, comfortable, and ready for work.</p>
+    </header>
+    ${artworkCollections.map(collection => {
+      const photos = artworks.filter(photo => photo.collection === collection.id);
+      if (!photos.length) return "";
+      if (collection.id === "operations") {
+        const serviceRows = [];
+        for (let index = 0; index < photos.length; index += 4) {
+          serviceRows.push(photos.slice(index, index + 4));
+        }
+        return `<section class="artwork-chapter artwork-chapter--operations" aria-labelledby="artwork-operations-title">
+          <div class="artwork-chapter-heading">
+            <div>
+              ${collection.kicker ? `<p class="eyebrow">${collection.kicker}</p>` : ""}
+              <h3 id="artwork-operations-title">${collection.title}</h3>
+              <p>${collection.description}</p>
+            </div>
+          </div>
+          <div class="partner-service-montage" aria-label="Examples of services delivered by our partners">
+            ${serviceRows.map(row => `<div class="partner-service-row${row.length < 4 ? ` partner-service-row--${row.length}` : ""}">
+              ${row.map(photo => `<figure class="partner-service-frame partner-service-frame--${photo.layout}">
+                <img src="${encodeURI(photo.image)}" alt="${photo.description}" loading="lazy" decoding="async" />
+                <figcaption>${photo.title}</figcaption>
+              </figure>`).join("")}
+            </div>`).join("")}
+          </div>
+          <section class="vendor-partners" aria-labelledby="vendorPartnersTitle">
+            <div class="vendor-partners-heading">
+              <div>
+                <p class="eyebrow">THE PEOPLE WE COUNT ON</p>
+                <h4 id="vendorPartnersTitle">Meet our service partners</h4>
+              </div>
+              <p>Specialist teams. Shared commitment to better places.</p>
+            </div>
+            <div class="vendor-logo-wall">
+              ${vendorPartners.map(partner => `<figure class="vendor-logo-card${partner.className ? ` vendor-logo-card--${partner.className}` : ""}" title="${partner.name}">
+                <img src="${encodeURI(partner.logo)}" alt="${partner.name} logo" loading="lazy" decoding="async" />
+              </figure>`).join("")}
+            </div>
+          </section>
+        </section>`;
+      }
+      return `<section class="artwork-chapter artwork-chapter--${collection.id}" aria-labelledby="artwork-${collection.id}-title">
+        <div class="artwork-chapter-heading">
+          <div>
+            ${collection.kicker ? `<p class="eyebrow">${collection.kicker}</p>` : ""}
+            <h3 id="artwork-${collection.id}-title">${collection.title}</h3>
+            <p>${collection.description}</p>
+          </div>
+        </div>
+        <div class="artwork-mosaic artwork-mosaic--${collection.id}">
+          ${photos.map(photo => `<button class="artwork-photo artwork-photo--${photo.layout}" data-preview-index="${resources.indexOf(photo)}" type="button" aria-label="Preview ${photo.title}">
+            <img src="${encodeURI(photo.image)}" alt="${photo.description}" loading="lazy" decoding="async" />
+            <span class="artwork-photo-caption">
+              <span>${photo.title}</span>
+              <small>${collection.label}</small>
+            </span>
+            <span class="artwork-photo-open" aria-hidden="true">⤢</span>
+          </button>`).join("")}
+        </div>
+      </section>`;
+    }).join("")}
+  </section>`;
+}
+
+function renderDestinations() {
   app.innerHTML = `
+    ${socialLinksMarkup()}
     <section class="login-page">
-      <div class="ambient ambient-one"></div>
-      <div class="ambient ambient-two"></div>
       <header class="menu-topbar">
         ${brandLogo()}
         ${themeToggle()}
       </header>
-      <div class="menu-content">
-        <h1 class="enterprise-title"><span>Properties Connect</span> <span class="title-mark">FM</span></h1>
-        <p class="intro">The home of Enterprise Facility Management resources, documentation, training videos, and best practices.</p>
-        <div class="menu-divider"><span>CHOOSE YOUR ACCESS</span></div>
-        <div class="access-options">
-          <button class="access-option primary" id="employeeAccess" type="button">
-            <span class="option-icon" aria-hidden="true">
-              <img class="enterprise-horse" src="file:///C:/Users/yaw.acquah/AppData/Roaming/Code/agentSessionData/4c030b97-b4b5-4658-9f99-c4b8f6db3e9f/attachments/07f3926d-957d-419b-bd77-7cd1e695b32f/horse.png" alt="" />
+      <main class="destination-content">
+        <h1 class="enterprise-title"><span>Properties Hub</span></h1>
+        <p class="intro">Explore property management resources, practical guidance and support, all in one place.</p>
+        <div class="destination-grid">
+          <button class="destination-card destination-card--mri" id="openMriHub" type="button">
+            <span class="destination-card-image">
+              <img src="assets/MRI_Software_Logo.jpg" alt="" />
             </span>
-            <span class="option-copy">
-              <strong>Enterprise email</strong>
-              <span class="option-description">For MRI colleagues with an enterprise email.</span>
+            <span class="destination-card-copy">
+              <span class="destination-card-title">MRI Software</span>
             </span>
           </button>
-          <button class="access-option secondary" id="guestAccess" type="button">
-            <span class="option-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 40c1-8 7-13 15-13s14 5 15 13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <button class="destination-card destination-card--self-service" id="openSelfService" type="button">
+            <span class="destination-card-image destination-card-image--chat">
+              <img src="assets/OrangeChat.webp" alt="" />
             </span>
-            <span class="option-copy">
-              <strong>Guest access</strong>
-              <span class="option-description">Explore resources shared with our guests.</span>
+            <span class="destination-card-copy">
+              <span class="destination-card-title">Self Service Portal</span>
             </span>
           </button>
         </div>
-      </div>
-      <footer class="menu-footer">
-        <div class="footer-logos" aria-label="Enterprise subsidiaries">
-          <img class="wide-logo-crop" src="assets/insurance.webp" alt="Enterprise Insurance" />
-          <img class="wide-logo-crop trustees-logo" src="assets/trustees.webp" alt="Enterprise Trustees" />
-          <img class="subsidiary-logo" src="assets/Enterprise-Life-Logo_Green.png" alt="Enterprise Life" />
-          <img class="subsidiary-logo" src="assets/acacia.webp" alt="Acacia Health Insurance" />
-          <img class="subsidiary-logo" src="assets/transitions-logo-black-trim.png" alt="Transitions" />
-          <img class="properties-logo" src="assets/Enterprise-Properties-Logo_Terracotta.png" alt="Enterprise Properties" />
-        </div>
-      </footer>
+      </main>
+      ${subsidiaryFooterMarkup()}
     </section>`;
 
-  document.querySelector(".enterprise-horse").src = "assets/horse.png";
   wireThemeToggle();
-  document.querySelector("#employeeAccess").addEventListener("click", () => renderHub("employee"));
-  document.querySelector("#guestAccess").addEventListener("click", () => renderHub("guest"));
+  wireFooterLogoEditor();
+  document.querySelector("#openMriHub").addEventListener("click", renderHub);
+  document.querySelector("#openSelfService").addEventListener("click", renderSelfServicePlaceholder);
 }
 
-function renderHub(role) {
-  const isEmployee = role === "employee";
-  const visibleResources = resources.filter(resource => isEmployee || resource.access === "all");
-
+function renderSelfServicePlaceholder() {
   app.innerHTML = `
+    ${socialLinksMarkup()}
+    <section class="login-page">
+      <header class="menu-topbar">
+        ${brandLogo()}
+        ${themeToggle()}
+      </header>
+      <main class="destination-content destination-placeholder">
+        <h1 class="enterprise-title">Coming <span>soon</span></h1>
+        <p class="intro">We're preparing the Self Service Portal to help you find answers across MRI Software and Enterprise resources.</p>
+        <div class="placeholder-actions">
+          <button class="continue-button" id="browseMriResources" type="button">Browse MRI resources</button>
+          <button class="link-button" id="backToDestinations" type="button">Back to destinations</button>
+        </div>
+      </main>
+      ${subsidiaryFooterMarkup()}
+    </section>`;
+
+  wireThemeToggle();
+  wireFooterLogoEditor();
+  document.querySelector("#browseMriResources").addEventListener("click", renderHub);
+  document.querySelector("#backToDestinations").addEventListener("click", renderDestinations);
+}
+
+function renderHub() {
+  app.innerHTML = `
+    ${socialLinksMarkup()}
     <section class="hub">
       <header class="topbar">
         ${brandLogo()}
-        <div class="topbar-title">Properties Connect FM</div>
+        <div class="topbar-title">ENTERPRISE PROPERTIES HUB</div>
         <div class="topbar-actions">
           ${themeToggle()}
-          <span class="role-badge">${isEmployee ? "Enterprise" : "Guest"}</span>
-          <button class="link-button" id="signOut" type="button">Exit hub</button>
+          <button class="contact-trigger" id="openContact" type="button" aria-haspopup="dialog" aria-controls="contactDialog">CONTACT</button>
+          <button class="link-button" id="signOut" type="button">EXIT HUB</button>
         </div>
       </header>
+      <dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle">
+        <section class="contact-panel">
+          <header class="contact-panel-header">
+            <div>
+              <p class="eyebrow">GET IN TOUCH</p>
+              <h2 id="contactDialogTitle">Talk to our team</h2>
+              <p>Choose the best way to reach Enterprise Properties.</p>
+            </div>
+            <button class="contact-dialog-close" id="closeContact" type="button" aria-label="Close contact options">×</button>
+          </header>
+          <div class="contact-options">
+            <a class="contact-option contact-option--phone" href="tel:+233593641199" aria-label="Call +233 59 364 1199">
+              <span class="contact-option-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2z"/></svg>
+              </span>
+              <span class="contact-option-copy"><strong>Call our team</strong><span>+233 59 364 1199</span></span>
+              <span class="contact-option-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-option contact-option--phone" href="tel:+233556911141" aria-label="Call +233 55 691 1141">
+              <span class="contact-option-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.46.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2z"/></svg>
+              </span>
+              <span class="contact-option-copy"><strong>Call our team</strong><span>+233 55 691 1141</span></span>
+              <span class="contact-option-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-option contact-option--whatsapp" href="https://wa.me/233554001924" target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp at +233 55 400 1924">
+              <span class="contact-option-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.73 13.61L3 21l4.52-1.19A9 9 0 1 0 12 3zm0 16.2a7.18 7.18 0 0 1-3.66-1l-.26-.15-2.68.71.72-2.61-.17-.27A7.2 7.2 0 1 1 12 19.2zm3.95-5.39c-.22-.11-1.3-.64-1.5-.71-.2-.07-.35-.11-.5.11-.15.22-.57.71-.7.86-.13.15-.26.17-.48.06-.22-.11-.93-.34-1.77-1.08-.65-.58-1.09-1.3-1.22-1.52-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.08-.15.04-.28-.02-.39-.05-.11-.5-1.2-.68-1.64-.18-.43-.36-.37-.5-.38h-.42c-.15 0-.39.06-.59.28-.2.22-.77.75-.77 1.83s.79 2.13.9 2.28c.11.15 1.55 2.37 3.76 3.32.53.23.94.37 1.27.47.53.17 1.01.14 1.39.09.42-.06 1.3-.53 1.49-1.04.18-.52.18-.96.13-1.05-.05-.1-.2-.15-.42-.26z"/></svg>
+              </span>
+              <span class="contact-option-copy"><strong>WhatsApp</strong><span>+233 55 400 1924</span></span>
+              <span class="contact-option-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-option contact-option--email" href="mailto:info.properties@myenterprisegroup.io" aria-label="Email info.properties@myenterprisegroup.io">
+              <span class="contact-option-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.1L20.2 7H3.8l8.2 5.1zm-8 5.9h16V8.8l-8 5-8-5V18z"/></svg>
+              </span>
+              <span class="contact-option-copy"><strong>Email us</strong><span>info.properties@myenterprisegroup.io</span></span>
+              <span class="contact-option-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+      </dialog>
       <div class="hub-content">
         <div class="hero">
           <div>
-            <p class="eyebrow"><span></span> RESOURCE LIBRARY</p>
-            <h1>${isEmployee ? "Enterprise" : "Guest"} <span>resources</span></h1>
-            <p>${isEmployee ? "Your complete catalogue of Enterprise Facility Management resources." : "A curated selection of resources for our guests."}</p>
+            <h1 class="resource-library-title"><span>Enterprise Properties</span><span>Resource Library</span></h1>
+            <p>Your complete catalogue of Enterprise Facility Management resources.</p>
           </div>
           <label class="search-wrap">
             <span aria-hidden="true">⌕</span>
@@ -147,59 +863,221 @@ function renderHub(role) {
           </label>
         </div>
         <nav class="filters" aria-label="Filter resources by category">
-          ${["All", ...new Set(visibleResources.map(resource => resource.type))]
-            .map((type, index) => `<button class="filter ${index === 0 ? "active" : ""}" data-filter="${type}" type="button">${type}</button>`)
+          ${["All", ...new Set(resources.map(resource => resource.type))]
+            .map((type, index) => `<button class="filter ${index === 0 ? "active" : ""}" data-filter="${type}" aria-pressed="${index === 0}" type="button">${type}</button>`)
             .join("")}
         </nav>
+        <div class="resource-browser-tools">
+          <label>
+            <span>Folder</span>
+            <select id="folderFilter">
+              <option value="">All folders</option>
+              ${[...new Set(documentationResources.map(resource => resource.folder))]
+                .sort((a, b) => a.localeCompare(b))
+                .map(folder => `<option value="${folder}">${folder}</option>`)
+                .join("")}
+            </select>
+          </label>
+          <label>
+            <span>Sort by</span>
+            <select id="resourceSort">
+              <option value="folder">Folder (A-Z)</option>
+              <option value="title-asc">Name (A-Z)</option>
+              <option value="title-desc">Name (Z-A)</option>
+              <option value="format">File type</option>
+            </select>
+          </label>
+        </div>
         <div class="resource-count" id="resourceCount"></div>
         <div class="resources" id="resourceGrid"></div>
+        <dialog class="resource-preview-dialog" id="resourcePreviewDialog" aria-labelledby="resourcePreviewTitle">
+          <div class="resource-preview-panel">
+            <header class="resource-preview-header">
+              <div>
+                <p class="eyebrow" id="resourcePreviewType">FILE PREVIEW</p>
+                <h2 id="resourcePreviewTitle"></h2>
+              </div>
+              <button class="resource-preview-close" id="closeResourcePreview" type="button" aria-label="Close preview">×</button>
+            </header>
+            <div class="resource-preview-content" id="resourcePreviewContent"></div>
+            <footer class="resource-preview-footer">
+              <p id="resourcePreviewDetails"></p>
+              <a class="resource-file-link" id="resourcePreviewDownload" href="" download>Download original</a>
+            </footer>
+          </div>
+        </dialog>
       </div>
       <footer class="hub-footer"><span>MRI SOFTWARE</span><span>Real Estate Software</span></footer>
     </section>`;
 
   wireThemeToggle();
-  document.querySelector("#signOut").addEventListener("click", renderLogin);
+  document.querySelector("#signOut").addEventListener("click", renderDestinations);
+  const contactDialog = document.querySelector("#contactDialog");
+  document.querySelector("#openContact").addEventListener("click", () => contactDialog.showModal());
+  document.querySelector("#closeContact").addEventListener("click", () => contactDialog.close());
 
   let activeFilter = "All";
   const search = document.querySelector("#search");
+  const folderFilter = document.querySelector("#folderFilter");
+  const resourceSort = document.querySelector("#resourceSort");
+  const resourceBrowserTools = document.querySelector(".resource-browser-tools");
   const grid = document.querySelector("#resourceGrid");
   const count = document.querySelector("#resourceCount");
+  const previewDialog = document.querySelector("#resourcePreviewDialog");
+  const previewType = document.querySelector("#resourcePreviewType");
+  const previewTitle = document.querySelector("#resourcePreviewTitle");
+  const previewDetails = document.querySelector("#resourcePreviewDetails");
+  const previewContent = document.querySelector("#resourcePreviewContent");
+  const previewDownload = document.querySelector("#resourcePreviewDownload");
+  let previewRequest = 0;
+  const filtersWithoutSortTools = new Set(["Artwork", "Campaign", "Publication", "Video", "Communication"]);
+
+  async function showResourcePreview(resource) {
+    const requestId = ++previewRequest;
+    const isArtwork = resource.type === "Artwork" && Boolean(resource.image);
+    const previewPath = isArtwork ? resource.image : resource.file;
+    const extension = isArtwork ? "" : resource.file.slice(resource.file.lastIndexOf(".") + 1).toLowerCase();
+    previewType.textContent = isArtwork ? "ARTWORK PREVIEW" : "FILE PREVIEW";
+    previewTitle.textContent = resource.title;
+    previewDetails.textContent = isArtwork
+      ? resource.collectionLabel
+      : `${resource.folder ? `${resource.folder} · ` : ""}${extension.toUpperCase()} file`;
+    previewDownload.href = encodeURI(previewPath);
+    previewDownload.download = previewPath.split("/").pop();
+    previewContent.innerHTML = "";
+    previewDialog.showModal();
+
+    if (isArtwork) {
+      previewContent.innerHTML = `<div class="resource-artwork-preview">
+        <img src="${encodeURI(resource.image)}" alt="${escapePreviewHtml(resource.description)}" />
+      </div>`;
+      return;
+    }
+
+    if (extension === "pdf") {
+      previewContent.innerHTML = `<iframe class="resource-pdf-frame" src="${encodeURI(resource.file)}#view=FitH" title="Preview: ${escapePreviewHtml(resource.title)}"></iframe>`;
+      return;
+    }
+
+    previewContent.innerHTML = `<div class="preview-loading" role="status">Preparing a private, in-browser preview…</div>`;
+    try {
+      const result = await createOfficePreview(resource.file, extension);
+      if (requestId !== previewRequest || !previewDialog.open) return;
+      previewContent.innerHTML = typeof result === "string" ? result : result.html;
+      if (result && result.sheets) {
+        const sheetSelect = previewContent.querySelector("#previewSheetSelect");
+        const sheetContent = previewContent.querySelector("#previewSheetContent");
+        sheetSelect.addEventListener("change", () => {
+          sheetContent.innerHTML = renderWorksheetTable(result.sheets[Number(sheetSelect.value)]);
+        });
+      }
+    } catch (error) {
+      if (requestId !== previewRequest || !previewDialog.open) return;
+      console.error(`Unable to preview ${resource.title}.`, error);
+      previewContent.innerHTML = `<div class="preview-error" role="alert"></div>`;
+      previewContent.querySelector(".preview-error").textContent =
+        `Preview unavailable: ${error.message} Download the original file to open it.`;
+    }
+  }
+
+  document.querySelector("#closeResourcePreview").addEventListener("click", () => previewDialog.close());
+  previewDialog.addEventListener("close", () => {
+    previewRequest += 1;
+    previewContent.replaceChildren();
+  });
+  grid.addEventListener("click", event => {
+    const trigger = event.target instanceof Element ? event.target.closest("[data-preview-index]") : null;
+    if (!trigger) return;
+    const resource = resources[Number(trigger.dataset.previewIndex)];
+    if (resource && (resource.file || resource.type === "Artwork")) showResourcePreview(resource);
+  });
 
   function renderResources() {
     const query = search.value.trim().toLowerCase();
-    const filtered = visibleResources.filter(resource => {
+    const showSortTools = !filtersWithoutSortTools.has(activeFilter);
+    const filtered = resources.filter(resource => {
       const matchesFilter = activeFilter === "All" || resource.type === activeFilter;
       const matchesSearch = `${resource.title} ${resource.description} ${resource.type}`.toLowerCase().includes(query);
-      return matchesFilter && matchesSearch;
+      const matchesFolder = !showSortTools || !folderFilter.value || resource.folder === folderFilter.value;
+      return matchesFilter && matchesSearch && matchesFolder;
+    });
+    const compareText = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+    const sorted = filtered.sort((a, b) => {
+      if (!showSortTools) return 0;
+      if (resourceSort.value === "title-asc") return compareText(a.title, b.title);
+      if (resourceSort.value === "title-desc") return compareText(b.title, a.title);
+      if (resourceSort.value === "format") {
+        const formatA = a.file ? a.file.slice(a.file.lastIndexOf(".") + 1) : "";
+        const formatB = b.file ? b.file.slice(b.file.lastIndexOf(".") + 1) : "";
+        return compareText(formatA, formatB) || compareText(a.title, b.title);
+      }
+      return compareText(a.folder || "Other resources", b.folder || "Other resources") || compareText(a.title, b.title);
     });
 
-    count.textContent = `${filtered.length} ${filtered.length === 1 ? "RESOURCE" : "RESOURCES"} AVAILABLE`;
-    grid.innerHTML = filtered.length ? filtered.map(resource => `
-      <article class="resource-card">
-        ${resourceThumbnail(resource)}
-        <div class="resource-card-content">
-          <div class="resource-meta">
-            <span class="resource-type">${resource.type}</span>
-            ${resource.access === "all" ? '<span class="access-label guest-access">Guest access</span>' : ""}
-          </div>
-          <h2>${resource.title}</h2>
-          <p>${resource.description}</p>
-          ${resource.file ? `<a class="resource-file-link" href="${encodeURI(resource.file)}" target="_blank" rel="noopener">${resource.fileLabel}</a>` : ""}
-        </div>
-      </article>`).join("") : `<div class="empty">No resources found. Try another search or category.</div>`;
+    const showingArtwork = activeFilter === "Artwork";
+    grid.classList.toggle("resources--artwork", showingArtwork);
+    resourceBrowserTools.hidden = !showSortTools;
+    count.hidden = showingArtwork;
+    if (!showingArtwork) {
+      count.textContent = `${sorted.length} ${sorted.length === 1 ? "RESOURCE" : "RESOURCES"} AVAILABLE`;
+    }
+    grid.innerHTML = sorted.length
+      ? showingArtwork
+        ? artworkShowcaseMarkup(sorted)
+        : sorted.map(resource => `
+          <article class="resource-card">
+            ${resourceThumbnail(resource, resources.indexOf(resource))}
+            <div class="resource-card-content">
+              <div class="resource-meta">
+                <span class="resource-type">${resource.type}</span>
+                ${resource.folder ? `<span class="resource-folder" title="${resource.folder}">${resource.folder}</span>` : ""}
+              </div>
+              <h2>${resource.title}</h2>
+              <p>${resource.description}</p>
+              ${resource.file ? `<div class="resource-actions">
+                <button class="resource-file-link" data-preview-index="${resources.indexOf(resource)}" type="button">Preview</button>
+                <a class="resource-file-link" href="${encodeURI(resource.file)}" download="${resource.file.split("/").pop()}">Download</a>
+              </div>` : ""}
+            </div>
+          </article>`).join("")
+      : `<section class="empty" role="status" aria-labelledby="emptyStateTitle">
+        <span class="empty-icon" aria-hidden="true">⌕</span>
+        <h2 id="emptyStateTitle">No matching resources</h2>
+        <p>Try another keyword, category, or folder, or clear your filters to see all resources.</p>
+        <button class="empty-reset" data-reset-resource-filters type="button">Clear search and filters</button>
+      </section>`;
+  }
+
+  function setActiveFilter(filter) {
+    activeFilter = filter;
+    document.querySelectorAll(".filter").forEach(button => {
+      const selected = button.dataset.filter === filter;
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
   }
 
   document.querySelectorAll(".filter").forEach(button => {
     button.addEventListener("click", () => {
-      document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
-      button.classList.add("active");
-      activeFilter = button.dataset.filter;
+      setActiveFilter(button.dataset.filter);
       renderResources();
     });
   });
 
+  grid.addEventListener("click", event => {
+    const resetButton = event.target instanceof Element ? event.target.closest("[data-reset-resource-filters]") : null;
+    if (!resetButton) return;
+    search.value = "";
+    folderFilter.value = "";
+    setActiveFilter("All");
+    renderResources();
+    search.focus();
+  });
+
+  folderFilter.addEventListener("change", renderResources);
+  resourceSort.addEventListener("change", renderResources);
   search.addEventListener("input", renderResources);
   renderResources();
 }
 
-renderLogin();
+renderDestinations();
