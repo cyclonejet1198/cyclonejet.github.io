@@ -743,6 +743,7 @@ function renderDestinations() {
       <main class="destination-content">
         <h1 class="enterprise-title"><span>Properties Hub</span></h1>
         <p class="intro">Explore property management resources, practical guidance and support, all in one place.</p>
+        <h2 class="destination-choice-heading">Choose a destination</h2>
         <div class="destination-grid">
           <button class="destination-card destination-card--mri" id="openMriHub" type="button">
             <span class="destination-card-image">
