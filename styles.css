@@ -1061,17 +1061,27 @@ body {
 
 @media (max-width: 760px) {
   .destination-content .intro { max-width: 600px; }
-  .destination-grid { max-width: 440px; gap: 14px; margin-top: 36px; }
-  .destination-card { min-height: 232px; padding: 20px; }
-  .destination-card-image { width: 158px; height: 122px; flex-basis: 122px; }
-  .destination-card-image--chat { width: 138px; height: 138px; flex-basis: 138px; }
+  .destination-grid { max-width: 440px; gap: 12px; margin-top: 28px; }
+  .destination-card {
+    min-height: 0;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .destination-card-image { width: 86px; height: 64px; flex: 0 0 86px; }
+  .destination-card-image--chat { width: 64px; height: 64px; flex-basis: 64px; }
+  .destination-card-copy { justify-items: start; text-align: left; }
+  .destination-card-title { font-size: 17px; }
 }
 
 @media (max-width: 420px) {
-  .destination-grid { margin-top: 30px; }
-  .destination-card { min-height: 220px; padding: 16px; }
-  .destination-card-image { width: 148px; height: 112px; flex-basis: 112px; }
-  .destination-card-image--chat { width: 128px; height: 128px; flex-basis: 128px; }
+  .destination-grid { margin-top: 24px; }
+  .destination-card { gap: 12px; padding: 10px 12px; }
+  .destination-card-image { width: 76px; height: 58px; flex-basis: 76px; }
+  .destination-card-image--chat { width: 58px; height: 58px; flex-basis: 58px; }
+  .destination-card-title { font-size: 16px; }
 }
 
 .destination-content .intro {
