@@ -59,8 +59,11 @@ const resources = [
   { type: "Video", title: "Add MRI to an iPhone", description: "Set up MRI on an iPhone.", video: "assets/videos & logos/How to add on phone(iPhone) - MRI.mp4" },
   { type: "Video", title: "Add MRI to an Android Phone", description: "Set up MRI on an Android phone.", video: "assets/videos & logos/How to add on phone(android) - MRI.mp4" },
   { type: "Video", title: "How a Vendor Can Raise a Quotation", description: "A guide for vendors raising quotations in MRI.", video: "assets/videos & logos/How a vendor can raise a quotation - MRI.mp4" },
-  { type: "Communication", title: "Media and Press Resources", description: "Approved media information and public links.", image: "https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=900&q=82" },
-  { type: "Communication", title: "MRI SPOC Portal Access", description: "Use the QR code for quick access to the MRI SPOC portal.", image: "https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=900&q=82", file: "assets/MRI QR CODE LOGIN.pdf", fileLabel: "View QR guide" },
+  { type: "Communication", title: "Enterprise Properties", description: "Visit the Enterprise Properties website.", image: "assets/Enterprise-Properties-Logo_Terracotta.png", imageFit: "contain", url: "https://myenterprisegroup.io/gh-properties/" },
+  { type: "Communication", title: "Office and Homes Gh | Connecting You to Your Future Homes and Offices", description: "Explore homes and office spaces from Office and Homes Ghana.", image: "assets/oh.png", imageFit: "contain", url: "https://officeandhomesgh.com/" },
+  { type: "Communication", title: "Advantage Place", description: "Discover Advantage Place and its commercial spaces.", image: "assets/advpl.png", imageFit: "contain", url: "https://advantageplace.com/" },
+  { type: "Communication", title: "Advantage Place Virtual Tour", description: "Take a virtual tour of Advantage Place.", image: "assets/AP.png", imageFit: "contain", url: "https://view.standout360tours.com/tours/EbR2Q9SAQ" },
+  { type: "Communication", title: "MRI SPOC Portal Access", description: "Use the QR code for quick access to the MRI SPOC portal.", image: "assets/qr.png", imageFit: "contain", file: "assets/MRI QR CODE LOGIN.pdf", fileLabel: "View QR guide" },
 ];
 
 const oneDriveFolder = "OneDrive_1_12-15-2026";
@@ -645,19 +648,23 @@ function resourceThumbnail(resource, previewIndex) {
   const type = resource.type;
   const isVideo = Boolean(resource.video);
   const fileType = resource.file ? resource.file.slice(resource.file.lastIndexOf(".") + 1).toUpperCase() : "FILE";
+  const imageFitClass = resource.imageFit === "contain" ? " resource-photo--contain" : "";
+  const thumbnailFitClass = resource.imageFit === "contain" ? " resource-thumb--contain" : "";
   const media = isVideo
     ? `<video class="resource-video" controls preload="metadata" playsinline aria-label="${resource.title}">
         <source src="${encodeURI(resource.video)}" type="video/mp4" />
         Your browser does not support HTML video.
       </video>`
     : resource.image
-      ? `<img class="resource-photo" src="${resource.image}" alt="" loading="lazy" decoding="async" />`
+      ? `<img class="resource-photo${imageFitClass}" src="${resource.image}" alt="" loading="lazy" decoding="async" />`
       : `<span class="resource-file-preview">${fileType}</span>`;
-  const thumbnail = `<div class="resource-thumb thumb-${type.toLowerCase()}${isVideo ? " video-thumb" : ""}"${isVideo ? "" : ' aria-hidden="true"'}>
+  const thumbnail = `<div class="resource-thumb thumb-${type.toLowerCase()}${isVideo ? " video-thumb" : ""}${thumbnailFitClass}"${isVideo ? "" : ' aria-hidden="true"'}>
     ${media}
-    ${isVideo ? "" : `<span class="thumb-label">${type}</span>`}
+    ${isVideo || type === "Communication" ? "" : `<span class="thumb-label">${type}</span>`}
   </div>`;
-  return resource.file
+  return resource.url
+    ? `<a class="resource-thumb-link" href="${encodeURI(resource.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${resource.title}">${thumbnail}</a>`
+    : resource.file
     ? `<button class="resource-thumb-link" data-preview-index="${previewIndex}" type="button" aria-label="Preview ${resource.title}">${thumbnail}</button>`
     : resource.type === "Artwork"
       ? `<button class="resource-thumb-link" data-preview-index="${previewIndex}" type="button" aria-label="Open artwork preview for ${resource.title}">${thumbnail}</button>`
@@ -798,6 +805,13 @@ function renderSelfServicePlaceholder() {
 }
 
 function renderHub() {
+  const resourceTypes = [...new Set(resources.map(resource => resource.type))];
+  const deferredResourceTypes = ["Campaign", "Publication"];
+  const orderedResourceTypes = [
+    ...resourceTypes.filter(type => !deferredResourceTypes.includes(type)),
+    ...deferredResourceTypes.filter(type => resourceTypes.includes(type))
+  ];
+
   app.innerHTML = `
     ${socialLinksMarkup()}
     <section class="hub">
@@ -864,7 +878,7 @@ function renderHub() {
           </label>
         </div>
         <nav class="filters" aria-label="Filter resources by category">
-          ${["All", ...new Set(resources.map(resource => resource.type))]
+          ${["All", ...orderedResourceTypes]
             .map((type, index) => `<button class="filter ${index === 0 ? "active" : ""}" data-filter="${type}" aria-pressed="${index === 0}" type="button">${type}</button>`)
             .join("")}
         </nav>
@@ -909,9 +923,103 @@ function renderHub() {
         </dialog>
       </div>
       <footer class="hub-footer"><span>MRI SOFTWARE</span><span>Real Estate Software</span></footer>
+      <aside class="brief-launcher" aria-label="Latest from Enterprise Properties">
+        <section class="brief-panel" id="briefPanel" aria-label="Latest news and publications" aria-hidden="true">
+          <button class="brief-panel-close" id="closeBrief" type="button" aria-label="Close latest news and publications">×</button>
+          <div class="brief-stories">
+            <button class="brief-story brief-story--feature" type="button" data-brief-preview="assets/15.png" aria-label="Preview Enterprise Properties 15th anniversary feature">
+              <img src="assets/15.png" alt="" />
+            </button>
+            <button class="brief-story" type="button" data-brief-preview="assets/office&homes.png" aria-label="Preview Office and Homes feature">
+              <img src="assets/office&homes.png" alt="" />
+            </button>
+            <button class="brief-story" type="button" data-brief-preview="assets/AP.png" aria-label="Preview Advantage Place EDGE feature">
+              <img src="assets/AP.png" alt="" />
+            </button>
+          </div>
+        </section>
+        <dialog class="brief-preview-dialog" id="briefPreviewDialog" aria-label="Publication preview">
+          <button class="brief-preview-close" id="closeBriefPreview" type="button" aria-label="Close publication preview">×</button>
+          <img id="briefPreviewImage" alt="" />
+        </dialog>
+        <button class="brief-trigger" id="openBrief" type="button" aria-label="Show latest news and publications" aria-controls="briefPanel" aria-expanded="false">
+          <img src="assets/catch.png" alt="" />
+        </button>
+      </aside>
     </section>`;
 
   wireThemeToggle();
+  const briefTrigger = document.querySelector("#openBrief");
+  const briefPanel = document.querySelector("#briefPanel");
+  const closeBrief = document.querySelector("#closeBrief");
+  const briefLauncher = document.querySelector(".brief-launcher");
+  const briefPreviewDialog = document.querySelector("#briefPreviewDialog");
+  const briefPreviewImage = document.querySelector("#briefPreviewImage");
+  let activeBriefStory;
+  const canHoverBrief = window.matchMedia("(hover: hover) and (pointer: fine)");
+  let briefPinned = false;
+  const setBriefOpen = open => {
+    briefTrigger.setAttribute("aria-expanded", String(open));
+    briefPanel.setAttribute("aria-hidden", String(!open));
+    briefPanel.classList.toggle("is-open", open);
+  };
+  briefLauncher.addEventListener("pointerenter", () => {
+    if (canHoverBrief.matches) setBriefOpen(true);
+  });
+  briefLauncher.addEventListener("pointerleave", () => {
+    if (canHoverBrief.matches && !briefPinned) setBriefOpen(false);
+  });
+  briefTrigger.addEventListener("click", event => {
+    const isOpen = briefTrigger.getAttribute("aria-expanded") === "true";
+    if (canHoverBrief.matches) {
+      briefPinned = !briefPinned;
+      setBriefOpen(briefPinned);
+      if (event.detail === 0 && briefPinned) closeBrief.focus();
+      return;
+    }
+    setBriefOpen(!isOpen);
+    if (!isOpen && event.detail === 0) closeBrief.focus();
+  });
+  closeBrief.addEventListener("click", () => {
+    briefPinned = false;
+    setBriefOpen(false);
+    briefTrigger.focus();
+  });
+  briefPanel.addEventListener("click", event => {
+    const story = event.target instanceof Element ? event.target.closest("[data-brief-preview]") : null;
+    if (!story) return;
+    activeBriefStory = story;
+    briefPinned = true;
+    setBriefOpen(true);
+    briefPreviewImage.src = story.dataset.briefPreview;
+    briefPreviewImage.alt = story.getAttribute("aria-label") || "";
+    briefPreviewDialog.showModal();
+  });
+  document.querySelector("#closeBriefPreview").addEventListener("click", () => briefPreviewDialog.close());
+  briefPreviewDialog.addEventListener("click", event => {
+    if (event.target === briefPreviewDialog) briefPreviewDialog.close();
+  });
+  briefPreviewDialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    briefPreviewDialog.close();
+  });
+  briefPreviewDialog.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      briefPreviewDialog.close();
+    }
+  });
+  briefPreviewDialog.addEventListener("close", () => {
+    briefPreviewImage.removeAttribute("src");
+    if (activeBriefStory) activeBriefStory.focus();
+  });
+  briefPanel.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      briefPinned = false;
+      setBriefOpen(false);
+      briefTrigger.focus();
+    }
+  });
   document.querySelector("#signOut").addEventListener("click", renderDestinations);
   const contactDialog = document.querySelector("#contactDialog");
   document.querySelector("#openContact").addEventListener("click", () => contactDialog.showModal());
@@ -1030,15 +1138,19 @@ function renderHub() {
             ${resourceThumbnail(resource, resources.indexOf(resource))}
             <div class="resource-card-content">
               <div class="resource-meta">
-                <span class="resource-type">${resource.type}</span>
+                ${resource.type === "Communication" ? "" : `<span class="resource-type">${resource.type}</span>`}
                 ${resource.folder ? `<span class="resource-folder" title="${resource.folder}">${resource.folder}</span>` : ""}
               </div>
               <h2>${resource.title}</h2>
               <p>${resource.description}</p>
-              ${resource.file ? `<div class="resource-actions">
-                <button class="resource-file-link" data-preview-index="${resources.indexOf(resource)}" type="button">Preview</button>
-                <a class="resource-file-link" href="${encodeURI(resource.file)}" download="${resource.file.split("/").pop()}">Download</a>
-              </div>` : ""}
+              ${resource.url
+                ? `<div class="resource-actions"><a class="resource-file-link" href="${encodeURI(resource.url)}" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a></div>`
+                : resource.file
+                  ? `<div class="resource-actions">
+                    <button class="resource-file-link" data-preview-index="${resources.indexOf(resource)}" type="button">Preview</button>
+                    <a class="resource-file-link" href="${encodeURI(resource.file)}" download="${resource.file.split("/").pop()}">Download</a>
+                  </div>`
+                  : ""}
             </div>
           </article>`).join("")
       : `<section class="empty" role="status" aria-labelledby="emptyStateTitle">
