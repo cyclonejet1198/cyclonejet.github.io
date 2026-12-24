@@ -532,6 +532,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .resources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 
 .resource-card {
+  position: relative;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -540,15 +541,19 @@ button { -webkit-tap-highlight-color: transparent; }
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
+.resource-card-link { display: block; color: inherit; text-decoration: none; }
+.resource-card-link:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.resource-card-preview-overlay { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.resource-card-preview-overlay:focus-visible { outline: 3px solid var(--brand); outline-offset: -4px; }
 .resource-card:hover { transform: translateY(-4px); border-color: rgba(224,49,9,.28); box-shadow: var(--shadow); }
 .resource-thumb { position: relative; height: 158px; overflow: hidden; background: linear-gradient(140deg, var(--brand), var(--orange)); }
 .resource-thumb-link { display: block; width: 100%; padding: 0; border: 0; color: inherit; background: transparent; cursor: pointer; text-align: left; }
 .resource-thumb-link:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
 .resource-thumb::after { position: absolute; inset: 25% 0 0; content: ""; background: linear-gradient(180deg, transparent, rgba(28,16,24,.52)); pointer-events: none; }
 .resource-photo { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 450ms ease; }
-.resource-thumb.resource-thumb--contain { display: grid; place-items: center; background: var(--surface); }
+.resource-thumb.resource-thumb--contain { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; background: var(--surface); }
 .resource-thumb--contain::after { display: none; }
-.resource-photo--contain { object-fit: contain; padding: 0; }
+.resource-photo--contain { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; padding: 0; }
 .resource-thumb.video-thumb::after { display: none; }
 .resource-video { display: block; width: 100%; height: 100%; object-fit: contain; background: #171717; }
 .resource-file-preview { position: absolute; inset: 0; display: grid; place-items: center; color: white; font-size: 30px; font-weight: 850; letter-spacing: 3px; }
@@ -572,7 +577,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .resource-file-link { display: inline-flex; max-width: 100%; margin-top: 14px; color: var(--brand); font-size: 12px; font-weight: 800; overflow-wrap: anywhere; text-decoration: none; }
 .resource-file-link:hover { color: var(--orange); text-decoration: underline; }
 .resource-file-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
-.resource-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.resource-actions { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .resource-actions .resource-file-link { margin-top: 0; font-family: inherit; cursor: pointer; }
 .resource-download-link { text-decoration: none; }
 .resource-preview-dialog { width: min(1100px, calc(100vw - 32px)); max-width: none; height: min(88vh, 900px); max-height: calc(100vh - 24px); padding: 0; overflow: hidden; border: 1px solid var(--orange); border-radius: 17px; color: var(--ink); background: var(--surface); box-shadow: 0 28px 90px rgba(20,10,17,.36); }
@@ -1548,20 +1553,18 @@ body {
   place-items: center;
   overflow: hidden;
   padding: 0;
-  border: 2px solid #c84b2f;
+  border: 2px solid #d6b36a;
   border-radius: 50%;
   color: #fff8f1;
   background: #c84b2f;
-  box-shadow: 0 8px 26px rgba(90, 22, 6, .28), 0 0 0 3px rgba(224, 49, 9, .24);
   cursor: pointer;
-  transition: transform 220ms ease, box-shadow 220ms ease;
+  transition: transform 220ms ease;
 }
 
 .brief-trigger:hover,
 .brief-trigger:focus-visible,
 .brief-trigger[aria-expanded="true"] {
   transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(90, 22, 6, .34), 0 0 0 4px rgba(240, 120, 76, .36);
 }
 
 .brief-trigger:focus-visible,
@@ -1576,6 +1579,15 @@ body {
   height: 100%;
   object-fit: contain;
   object-position: center;
+}
+
+.brief-trigger::after {
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, transparent 62%, #c84b2f 78%);
+  content: "";
+  pointer-events: none;
 }
 
 .brief-panel {
@@ -1684,14 +1696,22 @@ body {
   border-radius: 12px;
   background: var(--soft);
   cursor: pointer;
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 220ms ease, transform 220ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
+.brief-panel.is-open .brief-story { opacity: 1; transform: translateY(0); }
+.brief-panel.is-open .brief-story:nth-child(1) { transition-delay: 35ms; }
+.brief-panel.is-open .brief-story:nth-child(2) { transition-delay: 90ms; }
+.brief-panel.is-open .brief-story:nth-child(3) { transition-delay: 145ms; }
 .brief-story:hover {
   transform: translateY(-2px);
   border-color: var(--brand);
   box-shadow: 0 8px 18px rgba(224, 49, 9, .16);
 }
+
+.brief-panel.is-open .brief-story:hover { transform: translateY(-2px); }
 
 .brief-story img {
   display: block;
@@ -1699,12 +1719,6 @@ body {
   height: 100%;
   object-fit: cover;
   aspect-ratio: 1.45;
-}
-
-:root[data-theme="dark"] .brief-trigger {
-  border-color: #c84b2f;
-  background: #c84b2f;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, .5), 0 0 0 3px rgba(224, 49, 9, .32);
 }
 
 @media (max-width: 760px) {
@@ -1749,4 +1763,19 @@ body {
 
 .brief-story--feature img {
   aspect-ratio: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brief-panel,
+  .brief-story,
+  .brief-trigger {
+    transition: none;
+  }
+
+  .brief-panel.is-open .brief-story:nth-child(n) { transition-delay: 0ms; }
+  .brief-story:hover,
+  .brief-panel.is-open .brief-story:hover,
+  .brief-trigger:hover,
+  .brief-trigger:focus-visible,
+  .brief-trigger[aria-expanded="true"] { transform: none; }
 }

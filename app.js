@@ -59,11 +59,11 @@ const resources = [
   { type: "Video", title: "Add MRI to an iPhone", description: "Set up MRI on an iPhone.", video: "assets/videos & logos/How to add on phone(iPhone) - MRI.mp4" },
   { type: "Video", title: "Add MRI to an Android Phone", description: "Set up MRI on an Android phone.", video: "assets/videos & logos/How to add on phone(android) - MRI.mp4" },
   { type: "Video", title: "How a Vendor Can Raise a Quotation", description: "A guide for vendors raising quotations in MRI.", video: "assets/videos & logos/How a vendor can raise a quotation - MRI.mp4" },
-  { type: "Communication", title: "Enterprise Properties", description: "Visit the Enterprise Properties website.", image: "assets/Enterprise-Properties-Logo_Terracotta.png", imageFit: "contain", url: "https://myenterprisegroup.io/gh-properties/" },
-  { type: "Communication", title: "Office and Homes Gh | Connecting You to Your Future Homes and Offices", description: "Explore homes and office spaces from Office and Homes Ghana.", image: "assets/oh.png", imageFit: "contain", url: "https://officeandhomesgh.com/" },
-  { type: "Communication", title: "Advantage Place", description: "Discover Advantage Place and its commercial spaces.", image: "assets/advpl.png", imageFit: "contain", url: "https://advantageplace.com/" },
-  { type: "Communication", title: "Advantage Place Virtual Tour", description: "Take a virtual tour of Advantage Place.", image: "assets/AP.png", imageFit: "contain", url: "https://view.standout360tours.com/tours/EbR2Q9SAQ" },
-  { type: "Communication", title: "MRI SPOC Portal Access", description: "Use the QR code for quick access to the MRI SPOC portal.", image: "assets/qr.png", imageFit: "contain", file: "assets/MRI QR CODE LOGIN.pdf", fileLabel: "View QR guide" },
+  { type: "Communication", title: "Enterprise Properties", description: "Visit the Enterprise Properties website.", image: "assets/epsite.png", url: "https://myenterprisegroup.io/gh-properties/" },
+  { type: "Communication", title: "Office and Homes Gh | Connecting You to Your Future Homes and Offices", description: "Explore homes and office spaces from Office and Homes Ghana.", image: "assets/oh.png", url: "https://officeandhomesgh.com/" },
+  { type: "Communication", title: "Advantage Place", description: "Discover Advantage Place and its commercial spaces.", image: "assets/advan.png", url: "https://advantageplace.com/" },
+  { type: "Communication", title: "Advantage Place Virtual Tour", description: "Take a virtual tour of Advantage Place.", image: "assets/AP.png", url: "https://view.standout360tours.com/tours/EbR2Q9SAQ" },
+  { type: "Communication", title: "MRI SPOC Portal Access", description: "Use the QR code for quick access to the MRI SPOC portal.", image: "assets/qr.png", file: "assets/MRI QR CODE LOGIN.pdf", fileLabel: "View QR guide" },
 ];
 
 const oneDriveFolder = "OneDrive_1_12-15-2026";
@@ -644,7 +644,7 @@ async function createOfficePreview(file, extension) {
   throw new Error(`No in-browser preview is available for .${extension} files.`);
 }
 
-function resourceThumbnail(resource, previewIndex) {
+function resourceThumbnail(resource, previewIndex, wrapResourceLink = true, wrapFilePreview = true) {
   const type = resource.type;
   const isVideo = Boolean(resource.video);
   const fileType = resource.file ? resource.file.slice(resource.file.lastIndexOf(".") + 1).toUpperCase() : "FILE";
@@ -662,10 +662,14 @@ function resourceThumbnail(resource, previewIndex) {
     ${media}
     ${isVideo || type === "Communication" ? "" : `<span class="thumb-label">${type}</span>`}
   </div>`;
-  return resource.url
+  return resource.url && wrapResourceLink
     ? `<a class="resource-thumb-link" href="${encodeURI(resource.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${resource.title}">${thumbnail}</a>`
-    : resource.file
+    : resource.url
+    ? thumbnail
+    : resource.file && wrapFilePreview
     ? `<button class="resource-thumb-link" data-preview-index="${previewIndex}" type="button" aria-label="Preview ${resource.title}">${thumbnail}</button>`
+    : resource.file
+    ? thumbnail
     : resource.type === "Artwork"
       ? `<button class="resource-thumb-link" data-preview-index="${previewIndex}" type="button" aria-label="Open artwork preview for ${resource.title}">${thumbnail}</button>`
     : thumbnail;
@@ -1024,6 +1028,16 @@ function renderHub() {
   const contactDialog = document.querySelector("#contactDialog");
   document.querySelector("#openContact").addEventListener("click", () => contactDialog.showModal());
   document.querySelector("#closeContact").addEventListener("click", () => contactDialog.close());
+  contactDialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    contactDialog.close();
+  });
+  contactDialog.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      contactDialog.close();
+    }
+  });
 
   let activeFilter = "All";
   const search = document.querySelector("#search");
@@ -1090,6 +1104,16 @@ function renderHub() {
   }
 
   document.querySelector("#closeResourcePreview").addEventListener("click", () => previewDialog.close());
+  previewDialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    previewDialog.close();
+  });
+  previewDialog.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      previewDialog.close();
+    }
+  });
   previewDialog.addEventListener("close", () => {
     previewRequest += 1;
     previewContent.replaceChildren();
@@ -1133,9 +1157,18 @@ function renderHub() {
     grid.innerHTML = sorted.length
       ? showingArtwork
         ? artworkShowcaseMarkup(sorted)
-        : sorted.map(resource => `
-          <article class="resource-card">
-            ${resourceThumbnail(resource, resources.indexOf(resource))}
+        : sorted.map(resource => {
+          const resourceIndex = resources.indexOf(resource);
+          const isExternalLink = Boolean(resource.url);
+          const isCommunicationFile = resource.type === "Communication" && Boolean(resource.file);
+          const cardOpen = isExternalLink
+            ? `<a class="resource-card resource-card-link" href="${encodeURI(resource.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${resource.title}">`
+            : `<article class="resource-card">`;
+          const cardClose = isExternalLink ? "</a>" : "</article>";
+          return `
+          ${cardOpen}
+            ${isCommunicationFile ? `<button class="resource-card-preview-overlay" data-preview-index="${resourceIndex}" type="button" aria-label="Preview ${resource.title}"></button>` : ""}
+            ${resourceThumbnail(resource, resourceIndex, !isExternalLink, !isCommunicationFile)}
             <div class="resource-card-content">
               <div class="resource-meta">
                 ${resource.type === "Communication" ? "" : `<span class="resource-type">${resource.type}</span>`}
@@ -1143,16 +1176,15 @@ function renderHub() {
               </div>
               <h2>${resource.title}</h2>
               <p>${resource.description}</p>
-              ${resource.url
-                ? `<div class="resource-actions"><a class="resource-file-link" href="${encodeURI(resource.url)}" target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a></div>`
-                : resource.file
+              ${resource.file
                   ? `<div class="resource-actions">
-                    <button class="resource-file-link" data-preview-index="${resources.indexOf(resource)}" type="button">Preview</button>
+                    <button class="resource-file-link" data-preview-index="${resourceIndex}" type="button">Preview</button>
                     <a class="resource-file-link" href="${encodeURI(resource.file)}" download="${resource.file.split("/").pop()}">Download</a>
                   </div>`
                   : ""}
             </div>
-          </article>`).join("")
+          ${cardClose}`;
+        }).join("")
       : `<section class="empty" role="status" aria-labelledby="emptyStateTitle">
         <span class="empty-icon" aria-hidden="true">⌕</span>
         <h2 id="emptyStateTitle">No matching resources</h2>
