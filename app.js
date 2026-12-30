@@ -31,6 +31,84 @@ const artworkCollections = [
   }
 ];
 
+const publicationStories = [
+  {
+    id: "ifma-award",
+    layout: "feature",
+    visualLabel: "A moment to celebrate",
+    kicker: "IFMA GHANA CHAPTER · 2026",
+    title: "🏆 Excellence Worth Celebrating!",
+    excerpt: "Enterprise Properties is the Outstanding FM Service Provider of the Year.",
+    cover: "assets/ifma cov.png",
+    coverAlt: "IFMA Ghana Chapter award night cover",
+    photos: [
+      { image: "assets/award ifma.jfif", alt: "Enterprise Properties receiving IFMA recognition" },
+      { image: "assets/ifma awa.jfif", alt: "The IFMA Ghana Chapter award presentation" },
+      { image: "assets/afua.png", alt: "IFMA Ghana Chapter award celebration, photo 3" },
+      { image: "assets/har.png", alt: "IFMA Ghana Chapter award celebration, photo 4" },
+      { image: "assets/paa.jfif", alt: "IFMA Ghana Chapter award celebration, photo 5" }
+    ],
+    paragraphs: [
+      "We are proud to announce that we have been named <strong>Outstanding FM Service Provider of the Year 2026</strong> at the IFMA Ghana Chapter End of Year Dinner &amp; Awards Night 2026!",
+      "This recognition reflects our continued commitment to delivering exceptional facility management services, creating value and setting high standards of excellence in the built environment.",
+      "A big thank you to our dedicated team, valued clients and partners who have made this achievement possible. Here's to raising the bar and reaching even greater milestones!"
+    ]
+  },
+  {
+    id: "advantage-place-togetherness",
+    layout: "gathering",
+    visualLabel: "Life at Advantage Place",
+    kicker: "ADVANTAGE PLACE · 11 DECEMBER 2026",
+    title: "🎄✨ Celebrating Togetherness at Advantage Place!",
+    excerpt: "An evening of laughter, great conversations and festive cheer with our tenants.",
+    cover: "assets/oneAD.jfif",
+    coverAlt: "Tenants celebrating together at Advantage Place",
+    photos: [
+      { image: "assets/oneAD.jfif", alt: "Advantage Place tenants celebrating together, photo 1" },
+      { image: "assets/twoAP.jfif", alt: "Advantage Place tenants celebrating together, photo 2" },
+      { image: "assets/threeAP.jfif", alt: "Advantage Place tenants celebrating together, photo 3" },
+      { image: "assets/fourAP.jfif", alt: "Advantage Place tenants celebrating together, photo 4" },
+      { image: "assets/fiveAP.jfif", alt: "Advantage Place tenants celebrating together, photo 5" },
+      { image: "assets/sixAP.jfif", alt: "Advantage Place tenants celebrating together, photo 6" },
+      { image: "assets/sevenAP.jfif", alt: "Advantage Place tenants celebrating together, photo 7" },
+      { image: "assets/eightAP.jfif", alt: "Advantage Place tenants celebrating together, photo 8" },
+      { image: "assets/ninAP.jfif", alt: "Advantage Place tenants celebrating together, photo 9" },
+      { image: "assets/tenAP.jfif", alt: "Advantage Place tenants celebrating together, photo 10" },
+      { image: "assets/eleAP.jfif", alt: "Advantage Place tenants celebrating together, photo 11" },
+      { image: "assets/tweAP.jfif", alt: "Advantage Place tenants celebrating together, photo 12" },
+      { image: "assets/thirAP.jfif", alt: "Advantage Place tenants celebrating together, photo 13" },
+      { image: "assets/fouAP.jfif", alt: "Advantage Place tenants celebrating together, photo 14" }
+    ],
+    paragraphs: [
+      "An evening filled with laughter, great conversations and festive cheer!",
+      "Enterprise Properties was delighted to bring together our valued Advantage Place tenants on 11th December 2026 for a memorable celebration of connection, appreciation and togetherness.",
+      "Thank you to everyone who joined us and contributed to making the occasion special. Here's to stronger relationships and many more memorable moments together!"
+    ]
+  },
+  {
+    id: "tamale-west-maternity",
+    layout: "cover",
+    visualLabel: "Care that reaches communities",
+    kicker: "TAMALE WEST HOSPITAL · 8 DECEMBER 2026",
+    title: "Enterprise Group Hands Over Renovated Maternity Block at Tamale West Hospital",
+    excerpt: "A renewed maternity block and 60 hospital beds bring added support to mothers, newborns and healthcare teams.",
+    cover: "assets/matern.jfif",
+    coverAlt: "Renovated maternity block at Tamale West Hospital",
+    photos: [
+      { image: "assets/mater.jfif", alt: "Tamale West Hospital maternity block handover" },
+      { image: "assets/phyl.jfif", alt: "Healthcare community at Tamale West Hospital" },
+      { image: "assets/bed3.jfif", alt: "Hospital beds provided to Tamale West Hospital" }
+    ],
+    paragraphs: [
+      "Enterprise Group has officially handed over a newly renovated Maternity Block and 60 hospital beds to Tamale West Hospital in the Northern Region, reaffirming its commitment to improving healthcare delivery and supporting communities across Ghana.",
+      "The project, valued at nearly <strong>GH₵500,000</strong>, began with a request from Mohammed Mustapha Abubakari, Branch Manager of Enterprise Life in Tamale, who identified the hospital's need for additional beds. Recognising the importance of the facility, the Group expanded the initiative into a comprehensive renovation of the Maternity Block.",
+      "Speaking at the handover ceremony on <strong>8 December 2026</strong>, Group Chief Executive Officer, Mr Daniel Larbi-Tieku, highlighted the importance of providing mothers and newborns with a comfortable and dignified healthcare environment while improving working conditions for healthcare professionals.",
+      "The initiative forms part of Enterprise Group's <strong>Corporate Social Investment (CSI) agenda</strong>, particularly its Health and Philanthropy pillars, and builds on similar healthcare interventions across the country.",
+      "Through such initiatives, Enterprise Group continues to demonstrate its commitment to <strong>building a better tomorrow for all</strong>, creating lasting value and making a meaningful difference in the communities it serves."
+    ]
+  }
+];
+
 const vendorPartners = [
   { name: "Elesca Engineering Services", logo: "assets/videos & logos/elesca.png" },
   { name: "BDZ", logo: "assets/videos & logos/bdz.png" },
@@ -51,10 +129,37 @@ const artworkResources = artworkCollections.flatMap(collection => collection.pho
   collectionLabel: collection.label
 })));
 
+const campaignImageFiles = [
+  "boxing.png",
+  "merry.png",
+  "festiv.png",
+  "151.png",
+  "152.png",
+  "joe.png",
+  "153.png",
+  "154.png",
+  "155.png",
+  "kwame.png",
+  "156.png",
+  "give.png",
+  "give2.png"
+];
+
+const campaignResources = campaignImageFiles.map((file, index) => {
+  const imageName = file.replace(/\.png$/i, "");
+  return {
+    type: "Campaign",
+    title: `Campaign image ${String(index + 1).padStart(2, "0")} · ${imageName}`,
+    description: `Campaign artwork: ${imageName}.`,
+    image: `assets/${file}`,
+    imageFit: "contain",
+    collectionLabel: "Campaign artwork"
+  };
+});
+
 const resources = [
   ...artworkResources,
-  { type: "Campaign", title: "Campaign Resource Library", description: "Plans, toolkits, and campaign materials.", image: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=82" },
-  { type: "Publication", title: "Corporate Publications", description: "Reports, brochures, and official publications.", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=82" },
+  ...campaignResources,
   { type: "Video", title: "How to Make a Service Request", description: "Learn how to submit a service request in MRI.", video: "assets/videos & logos/MRI-how to make a sevice request.mp4" },
   { type: "Video", title: "Add MRI to an iPhone", description: "Set up MRI on an iPhone.", video: "assets/videos & logos/How to add on phone(iPhone) - MRI.mp4" },
   { type: "Video", title: "Add MRI to an Android Phone", description: "Set up MRI on an Android phone.", video: "assets/videos & logos/How to add on phone(android) - MRI.mp4" },
@@ -670,8 +775,8 @@ function resourceThumbnail(resource, previewIndex, wrapResourceLink = true, wrap
     ? `<button class="resource-thumb-link" data-preview-index="${previewIndex}" type="button" aria-label="Preview ${resource.title}">${thumbnail}</button>`
     : resource.file
     ? thumbnail
-    : resource.type === "Artwork"
-      ? `<button class="resource-thumb-link" data-preview-index="${previewIndex}" type="button" aria-label="Open artwork preview for ${resource.title}">${thumbnail}</button>`
+    : ["Artwork", "Campaign"].includes(type)
+      ? `<button class="resource-thumb-link" data-preview-index="${previewIndex}" type="button" aria-label="${type === "Campaign" ? "Preview campaign image" : "Open artwork preview for"} ${resource.title}">${thumbnail}</button>`
     : thumbnail;
 }
 
@@ -743,6 +848,75 @@ function artworkShowcaseMarkup(artworks) {
   </section>`;
 }
 
+function campaignShowcaseMarkup(campaigns) {
+  if (!campaigns.length) {
+    return `<section class="empty" role="status" aria-labelledby="emptyStateTitle">
+      <span class="empty-icon" aria-hidden="true">⌕</span>
+      <h2 id="emptyStateTitle">No matching campaign images</h2>
+      <p>Try another keyword, or clear your search to explore the campaign gallery.</p>
+      <button class="empty-reset" data-reset-resource-filters type="button">Clear search and filters</button>
+    </section>`;
+  }
+
+  return `<section class="campaign-exhibit" aria-labelledby="campaignGalleryTitle">
+    <header class="campaign-gallery-heading">
+      <div>
+        <p class="eyebrow">CAMPAIGN GALLERY</p>
+        <h2 id="campaignGalleryTitle">Campaigns made to stand out.</h2>
+      </div>
+      <span>${campaigns.length} visuals <span aria-hidden="true">·</span> Select an image to view it full size</span>
+    </header>
+    <div class="campaign-gallery-grid">
+      ${campaigns.map((campaign, index) => `<button class="campaign-tile${index === 0 ? " campaign-tile--feature" : ""}" type="button" data-preview-index="${resources.indexOf(campaign)}" aria-label="View ${campaign.title}">
+        <img src="${encodeURI(campaign.image)}" alt="" loading="lazy" decoding="async" />
+        <span class="campaign-tile-number">CAMPAIGN <b>${String(index + 1).padStart(2, "0")}</b></span>
+        <span class="campaign-tile-open" aria-hidden="true">↗</span>
+      </button>`).join("")}
+    </div>
+  </section>`;
+}
+
+function publicationShowcaseMarkup(query = "") {
+  const matchingStories = publicationStories.filter(story =>
+    `${story.kicker} ${story.title} ${story.excerpt} ${story.paragraphs.join(" ").replace(/<[^>]*>/g, " ")}`
+      .toLowerCase()
+      .includes(query)
+  );
+  if (!matchingStories.length) {
+    return `<section class="empty" role="status" aria-labelledby="emptyStateTitle">
+      <span class="empty-icon" aria-hidden="true">⌕</span>
+      <h2 id="emptyStateTitle">No matching stories</h2>
+      <p>Try another keyword, or clear your search to explore the latest from Enterprise Properties.</p>
+      <button class="empty-reset" data-reset-publication-search type="button">Clear search</button>
+    </section>`;
+  }
+
+  return `<section class="publication-exhibit" aria-labelledby="publicationHeading">
+    <header class="publication-heading">
+      <h2 id="publicationHeading"><span>The latest</span><span>from Enterprise Properties</span></h2>
+    </header>
+    <div class="publication-cards">
+      ${matchingStories.map(story => `<button class="publication-card publication-card--${story.layout}" type="button" data-publication-story="${story.id}" aria-label="Explore story: ${story.title}">
+        <span class="publication-card-visual">
+          ${story.layout === "gathering"
+            ? `<span class="publication-photo-mosaic" aria-hidden="true">
+                ${story.photos.slice(0, 4).map(photo => `<img src="${encodeURI(photo.image)}" alt="" loading="lazy" decoding="async" />`).join("")}
+                <span class="publication-photo-count">+${story.photos.length - 4}</span>
+              </span>`
+            : `<img class="publication-cover" src="${encodeURI(story.cover)}" alt="${story.coverAlt}" loading="lazy" decoding="async" />`}
+          <span class="publication-visual-tag">${story.visualLabel}</span>
+        </span>
+        <span class="publication-card-copy">
+          <span class="publication-kicker">${story.kicker}</span>
+          <span class="publication-card-title">${story.title}</span>
+          <span class="publication-excerpt">${story.excerpt}</span>
+          <span class="publication-read-link">Explore the story <span aria-hidden="true">↗</span></span>
+        </span>
+      </button>`).join("")}
+    </div>
+  </section>`;
+}
+
 function renderDestinations() {
   app.innerHTML = `
     ${socialLinksMarkup()}
@@ -810,6 +984,7 @@ function renderSelfServicePlaceholder() {
 
 function renderHub() {
   const resourceTypes = [...new Set(resources.map(resource => resource.type))];
+  if (!resourceTypes.includes("Publication")) resourceTypes.push("Publication");
   const deferredResourceTypes = ["Campaign", "Publication"];
   const orderedResourceTypes = [
     ...resourceTypes.filter(type => !deferredResourceTypes.includes(type)),
@@ -923,6 +1098,29 @@ function renderHub() {
               <p id="resourcePreviewDetails"></p>
               <a class="resource-file-link" id="resourcePreviewDownload" href="" download>Download original</a>
             </footer>
+          </div>
+        </dialog>
+        <dialog class="publication-dialog" id="publicationDialog" aria-labelledby="publicationStoryTitle">
+          <div class="publication-dialog-panel">
+            <header class="publication-dialog-header">
+              <div>
+                <p class="eyebrow" id="publicationStoryKicker"></p>
+                <h2 id="publicationStoryTitle"></h2>
+              </div>
+              <button class="publication-dialog-close" id="closePublicationStory" type="button" aria-label="Close story">×</button>
+            </header>
+            <div class="publication-dialog-content">
+              <div class="publication-gallery">
+                <div class="publication-gallery-stage">
+                  <img id="publicationGalleryImage" alt="" />
+                  <button class="publication-gallery-arrow publication-gallery-arrow--previous" id="publicationPreviousPhoto" type="button" aria-label="Previous photo">‹</button>
+                  <button class="publication-gallery-arrow publication-gallery-arrow--next" id="publicationNextPhoto" type="button" aria-label="Next photo">›</button>
+                  <span class="publication-gallery-count" id="publicationGalleryCount" aria-live="polite"></span>
+                </div>
+                <div class="publication-gallery-thumbnails" id="publicationGalleryThumbnails" aria-label="Story photos"></div>
+              </div>
+              <article class="publication-story-copy" id="publicationStoryCopy"></article>
+            </div>
           </div>
         </dialog>
       </div>
@@ -1054,23 +1252,106 @@ function renderHub() {
   const previewDownload = document.querySelector("#resourcePreviewDownload");
   let previewRequest = 0;
   const filtersWithoutSortTools = new Set(["Artwork", "Campaign", "Publication", "Video", "Communication"]);
+  const publicationDialog = document.querySelector("#publicationDialog");
+  const publicationStoryKicker = document.querySelector("#publicationStoryKicker");
+  const publicationStoryTitle = document.querySelector("#publicationStoryTitle");
+  const publicationGalleryImage = document.querySelector("#publicationGalleryImage");
+  const publicationGalleryCount = document.querySelector("#publicationGalleryCount");
+  const publicationGalleryThumbnails = document.querySelector("#publicationGalleryThumbnails");
+  const publicationStoryCopy = document.querySelector("#publicationStoryCopy");
+  let activePublicationStory;
+  let activePublicationTrigger;
+  let activePublicationPhoto = 0;
+
+  function renderPublicationPhoto() {
+    if (!activePublicationStory) return;
+    const photo = activePublicationStory.photos[activePublicationPhoto];
+    publicationGalleryImage.src = encodeURI(photo.image);
+    publicationGalleryImage.alt = photo.alt;
+    publicationGalleryCount.textContent = `${String(activePublicationPhoto + 1).padStart(2, "0")} / ${String(activePublicationStory.photos.length).padStart(2, "0")}`;
+    publicationGalleryThumbnails.querySelectorAll("[data-publication-photo]").forEach((thumbnail, index) => {
+      const selected = index === activePublicationPhoto;
+      thumbnail.classList.toggle("is-active", selected);
+      thumbnail.setAttribute("aria-pressed", String(selected));
+    });
+  }
+
+  function openPublicationStory(storyId, trigger) {
+    activePublicationStory = publicationStories.find(story => story.id === storyId);
+    if (!activePublicationStory) return;
+    activePublicationTrigger = trigger;
+    activePublicationPhoto = 0;
+    publicationStoryKicker.textContent = activePublicationStory.kicker;
+    publicationStoryTitle.textContent = activePublicationStory.title;
+    publicationStoryCopy.innerHTML = activePublicationStory.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join("");
+    publicationGalleryThumbnails.innerHTML = activePublicationStory.photos.map((photo, index) => `<button class="publication-gallery-thumbnail${index === 0 ? " is-active" : ""}" type="button" data-publication-photo="${index}" aria-label="Show photo ${index + 1}" aria-pressed="${index === 0}">
+      <img src="${encodeURI(photo.image)}" alt="" loading="lazy" decoding="async" />
+    </button>`).join("");
+    renderPublicationPhoto();
+    publicationDialog.showModal();
+  }
+
+  document.querySelector("#closePublicationStory").addEventListener("click", () => publicationDialog.close());
+  document.querySelector("#publicationPreviousPhoto").addEventListener("click", () => {
+    if (!activePublicationStory) return;
+    activePublicationPhoto = (activePublicationPhoto - 1 + activePublicationStory.photos.length) % activePublicationStory.photos.length;
+    renderPublicationPhoto();
+  });
+  document.querySelector("#publicationNextPhoto").addEventListener("click", () => {
+    if (!activePublicationStory) return;
+    activePublicationPhoto = (activePublicationPhoto + 1) % activePublicationStory.photos.length;
+    renderPublicationPhoto();
+  });
+  publicationGalleryThumbnails.addEventListener("click", event => {
+    const thumbnail = event.target instanceof Element ? event.target.closest("[data-publication-photo]") : null;
+    if (!thumbnail || !activePublicationStory) return;
+    activePublicationPhoto = Number(thumbnail.dataset.publicationPhoto);
+    renderPublicationPhoto();
+  });
+  publicationDialog.addEventListener("click", event => {
+    if (event.target === publicationDialog) publicationDialog.close();
+  });
+  publicationDialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    publicationDialog.close();
+  });
+  publicationDialog.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      publicationDialog.close();
+      return;
+    }
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      if (!activePublicationStory) return;
+      activePublicationPhoto = (activePublicationPhoto + direction + activePublicationStory.photos.length) % activePublicationStory.photos.length;
+      renderPublicationPhoto();
+    }
+  });
+  publicationDialog.addEventListener("close", () => {
+    publicationGalleryImage.removeAttribute("src");
+    if (activePublicationTrigger?.isConnected) activePublicationTrigger.focus();
+    activePublicationStory = undefined;
+    activePublicationTrigger = undefined;
+  });
 
   async function showResourcePreview(resource) {
     const requestId = ++previewRequest;
-    const isArtwork = resource.type === "Artwork" && Boolean(resource.image);
-    const previewPath = isArtwork ? resource.image : resource.file;
-    const extension = isArtwork ? "" : resource.file.slice(resource.file.lastIndexOf(".") + 1).toLowerCase();
-    previewType.textContent = isArtwork ? "ARTWORK PREVIEW" : "FILE PREVIEW";
+    const isImagePreview = ["Artwork", "Campaign"].includes(resource.type) && Boolean(resource.image);
+    const previewPath = isImagePreview ? resource.image : resource.file;
+    const extension = isImagePreview ? "" : resource.file.slice(resource.file.lastIndexOf(".") + 1).toLowerCase();
+    previewType.textContent = isImagePreview ? (resource.type === "Campaign" ? "CAMPAIGN PREVIEW" : "ARTWORK PREVIEW") : "FILE PREVIEW";
     previewTitle.textContent = resource.title;
-    previewDetails.textContent = isArtwork
-      ? resource.collectionLabel
+    previewDetails.textContent = isImagePreview
+      ? resource.collectionLabel || resource.type
       : `${resource.folder ? `${resource.folder} · ` : ""}${extension.toUpperCase()} file`;
     previewDownload.href = encodeURI(previewPath);
     previewDownload.download = previewPath.split("/").pop();
     previewContent.innerHTML = "";
     previewDialog.showModal();
 
-    if (isArtwork) {
+    if (isImagePreview) {
       previewContent.innerHTML = `<div class="resource-artwork-preview">
         <img src="${encodeURI(resource.image)}" alt="${escapePreviewHtml(resource.description)}" />
       </div>`;
@@ -1119,15 +1400,24 @@ function renderHub() {
     previewContent.replaceChildren();
   });
   grid.addEventListener("click", event => {
+    const publicationTrigger = event.target instanceof Element ? event.target.closest("[data-publication-story]") : null;
+    if (publicationTrigger) {
+      openPublicationStory(publicationTrigger.dataset.publicationStory, publicationTrigger);
+      return;
+    }
     const trigger = event.target instanceof Element ? event.target.closest("[data-preview-index]") : null;
     if (!trigger) return;
     const resource = resources[Number(trigger.dataset.previewIndex)];
-    if (resource && (resource.file || resource.type === "Artwork")) showResourcePreview(resource);
+    if (resource && (resource.file || ["Artwork", "Campaign"].includes(resource.type))) showResourcePreview(resource);
   });
 
   function renderResources() {
     const query = search.value.trim().toLowerCase();
     const showSortTools = !filtersWithoutSortTools.has(activeFilter);
+    const showingCampaign = activeFilter === "Campaign";
+    const showingPublication = activeFilter === "Publication";
+    grid.classList.toggle("resources--publications", showingPublication);
+    grid.classList.toggle("resources--campaigns", showingCampaign);
     const filtered = resources.filter(resource => {
       const matchesFilter = activeFilter === "All" || resource.type === activeFilter;
       const matchesSearch = `${resource.title} ${resource.description} ${resource.type}`.toLowerCase().includes(query);
@@ -1150,9 +1440,17 @@ function renderHub() {
     const showingArtwork = activeFilter === "Artwork";
     grid.classList.toggle("resources--artwork", showingArtwork);
     resourceBrowserTools.hidden = !showSortTools;
-    count.hidden = showingArtwork;
-    if (!showingArtwork) {
+    count.hidden = showingArtwork || showingPublication;
+    if (!showingArtwork && !showingPublication) {
       count.textContent = `${sorted.length} ${sorted.length === 1 ? "RESOURCE" : "RESOURCES"} AVAILABLE`;
+    }
+    if (showingPublication) {
+      grid.innerHTML = publicationShowcaseMarkup(query);
+      return;
+    }
+    if (showingCampaign) {
+      grid.innerHTML = campaignShowcaseMarkup(sorted);
+      return;
     }
     grid.innerHTML = sorted.length
       ? showingArtwork
@@ -1210,6 +1508,13 @@ function renderHub() {
   });
 
   grid.addEventListener("click", event => {
+    const clearPublicationSearch = event.target instanceof Element ? event.target.closest("[data-reset-publication-search]") : null;
+    if (clearPublicationSearch) {
+      search.value = "";
+      renderResources();
+      search.focus();
+      return;
+    }
     const resetButton = event.target instanceof Element ? event.target.closest("[data-reset-resource-filters]") : null;
     if (!resetButton) return;
     search.value = "";
