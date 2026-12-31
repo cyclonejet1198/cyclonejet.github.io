@@ -152,7 +152,6 @@ const campaignResources = campaignImageFiles.map((file, index) => {
     title: `Campaign image ${String(index + 1).padStart(2, "0")} · ${imageName}`,
     description: `Campaign artwork: ${imageName}.`,
     image: `assets/${file}`,
-    imageFit: "contain",
     collectionLabel: "Campaign artwork"
   };
 });
@@ -918,6 +917,7 @@ function publicationShowcaseMarkup(query = "") {
 }
 
 function renderDestinations() {
+  document.title = "Properties Hub | Enterprise Properties";
   app.innerHTML = `
     ${socialLinksMarkup()}
     <section class="login-page">
@@ -954,35 +954,13 @@ function renderDestinations() {
   wireThemeToggle();
   wireFooterLogoEditor();
   document.querySelector("#openMriHub").addEventListener("click", renderHub);
-  document.querySelector("#openSelfService").addEventListener("click", renderSelfServicePlaceholder);
-}
-
-function renderSelfServicePlaceholder() {
-  app.innerHTML = `
-    ${socialLinksMarkup()}
-    <section class="login-page">
-      <header class="menu-topbar">
-        ${brandLogo()}
-        ${themeToggle()}
-      </header>
-      <main class="destination-content destination-placeholder">
-        <h1 class="enterprise-title">Coming <span>soon</span></h1>
-        <p class="intro">We're preparing the Self Service Portal to help you find answers across MRI Software and Enterprise resources.</p>
-        <div class="placeholder-actions">
-          <button class="continue-button" id="browseMriResources" type="button">Browse MRI resources</button>
-          <button class="link-button" id="backToDestinations" type="button">Back to destinations</button>
-        </div>
-      </main>
-      ${subsidiaryFooterMarkup()}
-    </section>`;
-
-  wireThemeToggle();
-  wireFooterLogoEditor();
-  document.querySelector("#browseMriResources").addEventListener("click", renderHub);
-  document.querySelector("#backToDestinations").addEventListener("click", renderDestinations);
+  document.querySelector("#openSelfService").addEventListener("click", () => {
+    window.location.href = "self-service.html";
+  });
 }
 
 function renderHub() {
+  document.title = "Resource Library | Enterprise Properties";
   const resourceTypes = [...new Set(resources.map(resource => resource.type))];
   if (!resourceTypes.includes("Publication")) resourceTypes.push("Publication");
   const deferredResourceTypes = ["Campaign", "Publication"];
@@ -1045,7 +1023,7 @@ function renderHub() {
           </div>
         </section>
       </dialog>
-      <div class="hub-content">
+      <main class="hub-content">
         <div class="hero">
           <div>
             <h1 class="resource-library-title"><span>Enterprise Properties</span><span>Resource Library</span></h1>
@@ -1123,7 +1101,7 @@ function renderHub() {
             </div>
           </div>
         </dialog>
-      </div>
+      </main>
       <footer class="hub-footer"><span>MRI SOFTWARE</span><span>Real Estate Software</span></footer>
       <aside class="brief-launcher" aria-label="Latest from Enterprise Properties">
         <section class="brief-panel" id="briefPanel" aria-label="Latest news and publications" aria-hidden="true">
@@ -1459,15 +1437,17 @@ function renderHub() {
           const resourceIndex = resources.indexOf(resource);
           const isExternalLink = Boolean(resource.url);
           const isCommunicationFile = resource.type === "Communication" && Boolean(resource.file);
+          const isCampaign = resource.type === "Campaign";
+          const cardClass = `resource-card${isCampaign ? " resource-card--campaign" : ""}`;
           const cardOpen = isExternalLink
-            ? `<a class="resource-card resource-card-link" href="${encodeURI(resource.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${resource.title}">`
-            : `<article class="resource-card">`;
+            ? `<a class="${cardClass} resource-card-link" href="${encodeURI(resource.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${resource.title}">`
+            : `<article class="${cardClass}">`;
           const cardClose = isExternalLink ? "</a>" : "</article>";
           return `
           ${cardOpen}
             ${isCommunicationFile ? `<button class="resource-card-preview-overlay" data-preview-index="${resourceIndex}" type="button" aria-label="Preview ${resource.title}"></button>` : ""}
             ${resourceThumbnail(resource, resourceIndex, !isExternalLink, !isCommunicationFile)}
-            <div class="resource-card-content">
+            ${isCampaign ? "" : `<div class="resource-card-content">
               <div class="resource-meta">
                 ${resource.type === "Communication" ? "" : `<span class="resource-type">${resource.type}</span>`}
                 ${resource.folder ? `<span class="resource-folder" title="${resource.folder}">${resource.folder}</span>` : ""}
@@ -1480,7 +1460,7 @@ function renderHub() {
                     <a class="resource-file-link" href="${encodeURI(resource.file)}" download="${resource.file.split("/").pop()}">Download</a>
                   </div>`
                   : ""}
-            </div>
+            </div>`}
           ${cardClose}`;
         }).join("")
       : `<section class="empty" role="status" aria-labelledby="emptyStateTitle">
